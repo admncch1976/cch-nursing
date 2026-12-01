@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173b68">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <meta name="theme-color" content="#173b68">
+  <title>CCH Nursing Roster</title>
+  <style>
+    :root{--navy:#173b68;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#68758a;--line:#e4eaf2;--green:#168653;--red:#c43d4d}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+    button,input,select{font:inherit}button{cursor:pointer;border:0}
+    .top{background:linear-gradient(125deg,#173b68,#2467a8);color:#fff;padding:20px 18px 26px;border-radius:0 0 24px 24px;box-shadow:0 8px 24px #173b6826}
+    .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:18px;letter-spacing:.2px}.sub{opacity:.8;font-size:12px;margin-top:4px}
+    .pill{border:1px solid #ffffff55;border-radius:30px;padding:7px 11px;font-size:12px;color:#fff;background:#ffffff12}
+    .wrap{max-width:1050px;margin:0 auto;padding:16px 14px 40px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 4px 16px #1b35500a;margin-bottom:14px}
+    h1{font-size:22px;margin:0 0 5px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+    label{display:block;font-size:12px;font-weight:700;color:#536176;margin:13px 0 6px}
+    input,select{width:100%;padding:13px 12px;border:1px solid #d8e0eb;border-radius:12px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus{border-color:#5590dc;box-shadow:0 0 0 3px #2563eb18}
+    .btn{padding:12px 16px;border-radius:12px;font-weight:750;background:var(--navy);color:#fff}.btn.secondary{background:#edf3fb;color:var(--navy)}.btn.green{background:#168653}.btn.small{padding:8px 11px;font-size:12px}
+    .full{width:100%;margin-top:16px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .stat{border-radius:14px;padding:13px;background:#f4f7fc}.stat b{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}
+    .tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.tab{white-space:nowrap;border-radius:30px;padding:9px 13px;background:#e9eef6;color:#506078;font-size:12px;font-weight:700}.tab.active{background:var(--navy);color:#fff}
+    .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{max-width:190px;padding:9px 10px}
+    .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dow{text-align:center;color:#8290a4;font-size:10px;font-weight:800;padding:5px 0}
+    .day{min-height:78px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:6px;position:relative;overflow:hidden}
+    .day .num{font-size:11px;color:#77849a;font-weight:700}.code{display:block;margin-top:8px;border-radius:7px;padding:5px 2px;text-align:center;font-size:11px;font-weight:850}
+    .c-M,.c-D12{background:#dff5e9;color:#116b42}.c-E{background:#dcecff;color:#2059a6}.c-N,.c-N12{background:#eee5ff;color:#6941a5}.c-WO,.c-CO{background:#eef1f5;color:#596579}.c-PNO{background:#fff0d8;color:#955b08}.c-CL,.c-AL,.c-SL{background:#ffe3e5;color:#a52c3a}
+    .day.today{border:2px solid #3479d4}.day.blank .code{background:#f5f6f8;color:#a2aaba}
+    .listrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;gap:10px}.listrow:last-child{border:0}
+    .tag{font-size:11px;font-weight:800;padding:6px 9px;border-radius:20px;white-space:nowrap}
+    .nurse-card{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}.nurse-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.nurse-name{font-weight:800;font-size:13px}.mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:9px}
+    .mini{border-radius:7px;padding:5px 1px;text-align:center;font-size:10px;font-weight:800;min-height:26px}
+    .notice{padding:11px 12px;border-radius:12px;background:#edf5ff;color:#24558e;font-size:12px;margin-top:12px}.error{background:#fff0f0;color:#a22e3b}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.editor{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}
+    .editor label{margin-top:0}.editor select{padding:10px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .foot{text-align:center;color:#9aa5b5;font-size:11px;padding:18px}
+    @media(max-width:600px){.wrap{padding:12px 10px 30px}.panel{padding:14px;border-radius:16px}.grid{gap:6px}.stat{padding:10px}.stat b{font-size:20px}.day{min-height:65px;padding:5px 3px}.code{font-size:10px;margin-top:6px;padding:5px 0}.editor{grid-template-columns:1fr 1fr}.editor button{grid-column:span 2}.brand{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="toprow">
+      <div><div class="brand">✚ CCH Nursing Roster</div><div class="sub">Chinchpada Christian Hospital</div></div>
+      <button id="logoutBtn" class="pill hidden" onclick="logout()">Log out</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="loginView" class="panel">
+      <h1>Welcome 👋</h1><div class="muted">Sign in to view your nursing duty roster.</div>
+      <label for="loginName">Your name / NS login</label><select id="loginName"><option value="">Loading staff list…</option></select>
+      <label for="pin">6-digit PIN</label><input id="pin" inputmode="numeric" maxlength="6" type="password" placeholder="Enter your PIN" autocomplete="current-password">
+      <button class="btn full" onclick="doLogin()">Sign in securely →</button>
+      <div id="loginMsg" class="notice hidden"></div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="panel">
+        <div class="sectiontitle"><div><h1 id="welcome">My Roster</h1><div class="muted" id="roleText"></div></div><span class="pill" style="background:#edf3fb;color:#24558e;border-color:#dce8f6">CCH</span></div>
+        <div class="toolbar" style="margin-top:15px">
+          <button class="btn secondary small" onclick="changeMonth(-1)">‹ Previous</button>
+          <b id="monthLabel" style="font-size:13px"></b>
+          <button class="btn secondary small" onclick="changeMonth(1)">Next ›</button>
+        </div>
+        <div class="tabs" id="viewTabs">
+          <button class="tab active" data-view="calendar" onclick="setView('calendar')">📅 Calendar</button>
+          <button class="tab" data-view="list" onclick="setView('list')">☰ List</button>
+          <button class="tab admin-only hidden" data-view="manage" onclick="setView('manage')">🛠 Manage roster</button>
+          <button class="tab admin-only hidden" data-view="pins" onclick="setView('pins')">🔐 Nurse PINs</button>
+          <button class="tab admin-only hidden" data-view="audit" onclick="setView('audit')">🧾 History</button>
+        </div>
+        <div id="filterBar" class="toolbar hidden"><label style="margin:0">Ward / Area</label><select id="areaFilter" onchange="loadCurrent()"></select></div>
+      </div>
+      <div id="content"></div>
+    </section>
+    <div class="foot">CCH Nursing Roster · For authorised hospital staff</div>
+  </main>
+
+<script src="./config.js"></script>
+<script>
+let bootstrap=null, token=null, user=null, monthKey='', monthDate=new Date(), currentView='calendar', myData=null, teamData=null;
+const $=id=>document.getElementById(id);
+function call(fn,...args){
+  return new Promise((resolve,reject)=>{
+    const api = window.CCH_API_URL || '';
+    // Netlify-hosted version: always use the Netlify Function proxy.
+    if(!api){reject(new Error('API endpoint is not configured. Check config.js.'));return;}
+    fetch(api,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:fn,args:args}),
+      cache:'no-store'
+    })
+    .then(async response=>{
+      const raw=await response.text();
+      let data;
+      try{data=JSON.parse(raw)}catch(e){throw new Error('API returned a non-JSON response ('+response.status+'). Check the Netlify Function and Apps Script deployment.')}
+      if(!response.ok)throw new Error(data.error||('API request failed: '+response.status));
+      if(data.error)throw new Error(data.error);
+      if(!Object.prototype.hasOwnProperty.call(data,'result'))throw new Error('API response is missing result.');
+      resolve(data.result);
+    })
+    .catch(reject);
+  });
+}
+function showMsg(id,msg,isError=false){const el=$(id);el.textContent=msg;el.classList.remove('hidden');el.classList.toggle('error',isError)}
+async function init(){
+  try{
+    const timeout = new Promise((_,reject)=>setTimeout(()=>reject(new Error('The roster server did not respond within 20 seconds. Check the Netlify API function and CCH_GAS_URL setting.')),20000));
+    bootstrap=await Promise.race([call('getBootstrap'),timeout]);
+    const sel=$('loginName');sel.innerHTML='<option value="">Select your name</option>';
+    bootstrap.nurses.forEach(n=>{const o=document.createElement('option');o.value=n.name;o.textContent=n.name+' · '+n.area;sel.appendChild(o)});
+    const a=document.createElement('option');a.value=bootstrap.adminLogin;a.textContent='Nursing Superintendent (NS)';sel.appendChild(a);
+    monthKey=new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');
+  }catch(e){showMsg('loginMsg',e.message,true)}
+}
+async function doLogin(){
+  $('loginMsg').classList.add('hidden');
+  try{
+    const res=await call('login',$('loginName').value,$('pin').value);
+    token=res.token;user=res.user;
+    $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');
+    $('welcome').textContent=user.role==='ADMIN'?'NS Dashboard':'Hello, '+user.name.split(' ')[0]+' 👋';
+    $('roleText').textContent=user.role==='ADMIN'?'Administrator access · Roster control':'Your personal duty roster';
+    document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('hidden',user.role!=='ADMIN'));
+    if(user.role==='ADMIN'){$('filterBar').classList.remove('hidden');}
+    else $('filterBar').classList.add('hidden');
+    await loadCurrent();
+  }catch(e){showMsg('loginMsg',e.message,true)}
+}
+async function logout(){try{await call('logout',token)}catch(e){}token=null;user=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('pin').value='';$('content').innerHTML=''}
+function changeMonth(delta){monthDate=new Date(monthDate.getFullYear(),monthDate.getMonth()+delta,1);monthKey=monthDate.getFullYear()+'-'+String(monthDate.getMonth()+1).padStart(2,'0');loadCurrent()}
+function setView(v){currentView=v;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));render()}
+async function loadCurrent(){
+  $('content').innerHTML='<div class="panel muted">Loading roster…</div>';
+  try{
+    if(user.role==='ADMIN'){
+      const area=$('areaFilter').value||'ALL';
+      const data=await call('getAdminData',token,monthKey);
+      teamData=data.team;
+      if(!$('areaFilter').options.length){$('areaFilter').innerHTML='<option value="ALL">All areas</option>'+data.areas.map(a=>'<option>'+esc(a)+'</option>').join('');}
+      $('areaFilter').value=area;
+      if(area!=='ALL')teamData.nurses=teamData.nurses.filter(n=>n.area===area);
+      window.adminData=data;
+    }else{
+      myData=await call('getMyRoster',token,monthKey);
+      teamData=await call('getTeamRoster',token,monthKey,'ALL');
+    }
+    $('monthLabel').textContent=(user.role==='ADMIN'?teamData.month.label:myData.month.label);
+    render();
+  }catch(e){$('content').innerHTML='<div class="panel notice error">'+esc(e.message)+'</div>'}
+}
+function render(){
+  if(currentView==='pins')return renderPins();
+  if(currentView==='audit')return renderAudit();
+  if(user.role==='ADMIN'&&currentView==='manage')return renderManage();
+  if(user.role==='ADMIN')return renderAdminDashboard();
+  renderNurse();
+}
+function renderNurse(){
+  const n=myData, counts=countCodes(n.duties);
+  const colleagues=(teamData?.nurses||[]).filter(x=>x.name!==n.name);
+  const colleagueHTML=colleagues.length?`<div class="panel"><h2>Colleagues · ${esc(n.area)}</h2><div class="muted">Roster view for nurses in your area.</div>${colleagues.map(x=>`<div class="nurse-card"><div class="nurse-head"><div><div class="nurse-name">${esc(x.name)}</div><div class="muted">${esc(x.area)}</div></div></div><div class="mini-grid">${x.duties.map(d=>`<div class="mini ${codeClass(d.code)}" title="${d.iso}">${d.code||'·'}</div>`).join('')}</div></div>`).join('')}</div>`:'';
+  $('content').innerHTML=statsHTML(counts)+ (currentView==='calendar'?calendarHTML(n):listHTML(n))+colleagueHTML;
+  if(currentView==='calendar')wireCalendarNoop();
+}
+function renderAdminDashboard(){
+  const all=teamData.nurses||[], counts={M:0,E:0,N:0,WO:0,blank:0};
+  all.forEach(n=>n.duties.forEach(d=>{if(counts[d.code]!==undefined)counts[d.code]++;if(!d.code)counts.blank++}));
+  $('content').innerHTML=`
+    <div class="panel"><h2>Roster overview</h2><div class="grid">
+      <div class="stat"><b>${all.length}</b><span>Staff shown</span></div>
+      <div class="stat"><b>${counts.blank}</b><span>Unassigned cells</span></div>
+      <div class="stat"><b>${counts.WO}</b><span>Weekly OFFs</span></div></div>
+      <div class="notice">Changes made here are written directly to the Roster sheet. Please review coverage and rule checks in the workbook before publishing.</div>
+      <div class="actions"><button class="btn green" onclick="publishNow()">✓ Publish this roster</button><button class="btn secondary" onclick="setView('manage')">Edit duties</button></div>
+    </div>
+    ${all.map(n=>`<div class="nurse-card"><div class="nurse-head"><div><div class="nurse-name">${esc(n.name)}</div><div class="muted">${esc(n.area)}</div></div><span class="tag" style="background:#edf3fb;color:#24558e">${countCodes(n.duties).work} shifts</span></div><div class="mini-grid">${n.duties.map(d=>`<div class="mini ${codeClass(d.code)}" title="${d.iso}">${d.code||'·'}</div>`).join('')}</div></div>`).join('')}`;
+}
+function renderManage(){
+  const all=teamData.nurses||[];
+  $('content').innerHTML=`<div class="panel"><h2>Update a duty</h2><div class="muted">Select a nurse, date and duty code. Changes are saved immediately to the Google Sheet.</div>
+    <div class="editor" style="margin-top:14px">
+      <div><label>Nurse</label><select id="editNurse">${all.map(n=>`<option>${esc(n.name)}</option>`).join('')}</select></div>
+      <div><label>Date</label><select id="editDate">${(all[0]?.duties||[]).map(d=>`<option value="${d.iso}">${d.day} ${d.weekday}</option>`).join('')}</select></div>
+      <div><label>Duty code</label><select id="editCode">${bootstrap.codes.map(c=>`<option value="${c.code}">${c.code} · ${esc(c.label)}</option>`).join('')}<option value="">Clear</option></select></div>
+      <button class="btn green" onclick="saveEdit()">Save duty</button>
+    </div><div id="editMsg" class="notice hidden"></div></div>
+    ${all.map(n=>`<div class="nurse-card"><div class="nurse-head"><div class="nurse-name">${esc(n.name)}</div><span class="muted">${esc(n.area)}</span></div><div class="mini-grid">${n.duties.map(d=>`<div class="mini ${codeClass(d.code)}" title="${d.iso}">${d.code||'·'}</div>`).join('')}</div></div>`).join('')}`;
+}
+async function saveEdit(){
+  try{const r=await call('saveDuty',token,$('editNurse').value,$('editDate').value,$('editCode').value);showMsg('editMsg','Saved: '+(r.oldCode||'blank')+' → '+(r.newCode||'blank'));await loadCurrent()}
+  catch(e){showMsg('editMsg',e.message,true)}
+}
+async function publishNow(){if(!confirm('Publish the roster for '+$('monthLabel').textContent+'?'))return;try{await call('publishRoster',token,monthKey);alert('Roster marked as published.');}catch(e){alert(e.message)}}
+function renderPins(){
+  const nurses=bootstrap.nurses;
+  const access=(window.adminData?.access||[]);
+  $('content').innerHTML=`<div class="panel"><h2>Set / reset nurse PIN</h2><div class="muted">Give each nurse a unique 6-digit PIN. PINs are stored as salted hashes, not readable text.</div>
+    <label>Nurse</label><select id="pinNurse">${nurses.map(n=>`<option>${esc(n.name)}</option>`).join('')}</select>
+    <label>New 6-digit PIN</label><input id="newPin" maxlength="6" inputmode="numeric" type="password" placeholder="e.g. 482915">
+    <button class="btn green full" onclick="savePin()">Save / reset PIN</button><div id="pinMsg" class="notice hidden"></div></div>
+    <div class="panel"><h2>Login access status</h2>${nurses.map(n=>{const a=access.find(x=>x.name===n.name);return `<div class="listrow"><div><b style="font-size:13px">${esc(n.name)}</b><div class="muted">${esc(n.area)}</div></div><span class="tag" style="background:${a?.active?'#e2f6eb':'#f0f1f4'};color:${a?.active?'#137044':'#6c7584'}">${a?.active?'Active':'Not set'}</span></div>`}).join('')}</div>`;
+}
+async function savePin(){try{await call('setNursePin',token,$('pinNurse').value,$('newPin').value,true);$('newPin').value='';showMsg('pinMsg','PIN saved successfully. Share it privately with the nurse.');window.adminData.access=await call('getNurseAccess',token);renderPins()}catch(e){showMsg('pinMsg',e.message,true)}}
+async function renderAudit(){
+  $('content').innerHTML='<div class="panel muted">Loading change history…</div>';
+  try{const rows=await call('getAudit',token,100);$('content').innerHTML=`<div class="panel"><h2>Recent changes</h2>${rows.length?rows.map(r=>`<div class="listrow"><div><b style="font-size:12px">${esc(r[2])}</b><div class="muted">${esc(r[1])} · ${esc(r[3])} ${esc(r[4])}</div><div class="muted">${esc(r[5])} → ${esc(r[6])}</div></div><small class="muted">${esc(r[0])}</small></div>`).join(''):'<div class="muted">No changes recorded yet.</div>'}</div>`}catch(e){$('content').innerHTML='<div class="panel notice error">'+esc(e.message)+'</div>'}
+}
+function statsHTML(c){
+ return `<div class="panel"><div class="grid"><div class="stat"><b>${c.work}</b><span>Working shifts</span></div><div class="stat"><b>${c.N+c['N12']}</b><span>Night duties</span></div><div class="stat"><b>${c.WO}</b><span>Weekly OFF</span></div></div><div class="grid" style="margin-top:8px"><div class="stat"><b>${c.PNO}</b><span>Post-night OFF</span></div><div class="stat"><b>${c.leave}</b><span>Leave days</span></div><div class="stat"><b>${c.CO}</b><span>Comp OFF</span></div></div></div>`;
+}
+function countCodes(ds){const c={work:0,N:0,N12:0,WO:0,PNO:0,CO:0,leave:0};ds.forEach(d=>{if(['M','E','N','D12','N12'].includes(d.code))c.work++;if(c[d.code]!==undefined)c[d.code]++;if(['CL','AL','SL'].includes(d.code))c.leave++});return c}
+function calendarHTML(n){
+ const ds=n.duties, first=new Date(ds[0].iso+'T00:00:00'), offset=(first.getDay()+6)%7;
+ let html='<div class="panel"><div class="sectiontitle"><h2>Monthly calendar</h2><span class="muted">'+esc(n.area)+'</span></div><div class="calendar">';
+ ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>html+=`<div class="dow">${d}</div>`);
+ for(let i=0;i<offset;i++)html+='<div></div>';
+ ds.forEach(d=>{const today=new Date().toISOString().slice(0,10)===d.iso;html+=`<div class="day ${today?'today':''} ${d.code?'':'blank'}"><div class="num">${d.day}</div><span class="code ${codeClass(d.code)}">${d.code||'—'}</span></div>`});
+ html+='</div></div><div class="panel"><h2>Duty legend</h2>'+legendHTML()+'</div>';return html;
+}
+function listHTML(n){return `<div class="panel"><h2>Daily duty list</h2>${n.duties.map(d=>`<div class="listrow"><div><b style="font-size:13px">${d.weekday}, ${d.day}</b><div class="muted">${d.iso}</div></div><span class="tag ${codeClass(d.code)}">${d.code||'Not assigned'}</span></div>`).join('')}</div>`}
+function legendHTML(){return `<div style="display:flex;flex-wrap:wrap;gap:7px">${bootstrap.codes.map(c=>`<span class="tag ${codeClass(c.code)}">${c.code}</span>`).join('')}</div>`}
+function codeClass(c){return 'c-'+(c||'blank')}
+function wireCalendarNoop(){}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+init();
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !IN_GAS) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
