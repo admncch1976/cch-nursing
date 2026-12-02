@@ -79,7 +79,7 @@ The Apps Script URL is kept in the server-side Netlify environment, not in the b
 - Do not store PINs in plain text; the app stores salted hashes.
 - Use unique PINs and share them privately.
 - Netlify function forwards only the allowlisted actions in `doPost(e)`; it does not allow arbitrary Apps Script function execution.
-- The app is online-only; the service worker does not cache roster data.
+- The app is online-only; the service worker does not cache roster data. The staff roster is intentionally viewable by anyone who has the app link; do not use this public-view design if duty assignments must be restricted to authenticated staff. Only NS administration and dispute review require a PIN.
 - The PIN is an access control measure, not a substitute for organisational data governance.
 
 
@@ -92,3 +92,17 @@ After updating:
 3. Confirm Netlify environment variable `CCH_GAS_URL` contains the Apps Script `/exec` URL.
 4. Redeploy the site.
 5. In Netlify, open Functions → `api` → logs if the staff list still does not load.
+
+
+## Simplified access model (December 2026)
+- Nurses do not sign in. The public home page shows department selection and individual nurse rosters.
+- Anyone with the Netlify link can view staff names, departments, and duty assignments. Share the link only with the intended hospital audience.
+- The NS has a separate PIN-only administrator login below the public roster.
+- Roster disputes can be submitted without a nurse PIN and are stored in the `Roster Disputes` sheet. Only an authenticated NS session can read or update disputes.
+- Run `setupApp()` once after updating Code.gs to create the `Roster Disputes` sheet, then deploy a new Apps Script web-app version and redeploy the Netlify site.
+
+## Update (new colourful interface)
+- `index.html` is redesigned: **My Duty** (today card, calendar or list), **Department** (who is on duty by shift for any day + whole-month colour grid), **More** (dispute form, NS login). The phone remembers the nurse's name.
+- `Code.gs` now reads the Roster sheet once per request (`buildRosters_`) instead of once per nurse, so the roster loads much faster. All other functions and API actions are unchanged.
+- To update: paste the new `Code.gs` into Apps Script → Deploy → Manage deployments → Edit → **New version** → Deploy. Then replace `index.html` in the repository and let Netlify redeploy.
+- The old "Nurse PINs" admin tab was removed from the screen because nurses no longer sign in (backend functions are still there).

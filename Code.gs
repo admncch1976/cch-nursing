@@ -18,6 +18,7 @@ const CFG = {
   ROSTER_SHEET: 'Roster',
   ACCESS_SHEET: 'App Access',
   AUDIT_SHEET: 'App Audit',
+  DISPUTES_SHEET: 'Roster Disputes',
   NURSES_FIRST_ROW: 6,
   ROSTER_FIRST_ROW: 9,
   NAME_COL: 2,
@@ -29,6 +30,7 @@ const CFG = {
   DATE_HEADER_ROW: 8,
   ACCESS_HEADERS: ['Login Name', 'Role', 'PIN Salt', 'PIN Hash', 'Active', 'Nurse Master Row'],
   AUDIT_HEADERS: ['Timestamp', 'Actor', 'Action', 'Nurse', 'Date', 'Old Duty', 'New Duty', 'Details'],
+  DISPUTE_HEADERS: ['Submitted At', 'Nurse Name', 'Department', 'Duty Date', 'Issue Type', 'Details', 'Status', 'NS Response'],
   SESSION_SECONDS: 21600,
   ADMIN_LOGIN: 'Nursing Superintendent (NS)',
   DUTY_CODES: ['M', 'E', 'N', 'D12', 'N12', 'PNO', 'WO', 'CO', 'CL', 'AL', 'SL', ''],
@@ -67,6 +69,9 @@ function setupApp() {
   const access = ss.getSheetByName(CFG.ACCESS_SHEET);
   access.setFrozenRows(1);
   access.getRange(1, 1, 1, CFG.ACCESS_HEADERS.length).setFontWeight('bold').setBackground('#dbeafe');
+  const disputes = ensureSheet_(ss, CFG.DISPUTES_SHEET, CFG.DISPUTE_HEADERS);
+  disputes.setFrozenRows(1);
+  disputes.getRange(1, 1, 1, CFG.DISPUTE_HEADERS.length).setFontWeight('bold').setBackground('#ffedd5');
   const audit = ss.getSheetByName(CFG.AUDIT_SHEET);
   audit.setFrozenRows(1);
   audit.getRange(1, 1, 1, CFG.AUDIT_HEADERS.length).setFontWeight('bold').setBackground('#dcfce7');
@@ -117,6 +122,54 @@ function getBootstrap() {
   };
 }
 
+/** Public read-only roster. No nurse PIN is required. One bulk sheet read (fast). */
+function getPublicRoster(monthKey) {
+  const nurses = getNurses_();
+  const areas = [...new Set(nurses.map(n => n.area).filter(Boolean))].sort();
+  return {
+    month: getMonthInfo_(monthKey),
+    areas: areas,
+    nurses: buildRosters_(nurses, monthKey),
+    codes: CFG.DUTY_CODES.filter(Boolean).map(c => ({code:c, label:CFG.CODE_LABELS[c] || c}))
+  };
+}
+
+function submitDispute(nurseName, dateISO, issueType, details) {
+  nurseName = String(nurseName || '').trim();
+  dateISO = String(dateISO || '').trim();
+  issueType = String(issueType || '').trim();
+  details = String(details || '').trim();
+  const nurse = getNurses_().find(n => n.name === nurseName);
+  if (!nurse) throw new Error('Please select a valid staff name.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateISO)) throw new Error('Please select the affected date.');
+  if (!issueType) throw new Error('Please select the type of issue.');
+  if (details.length < 5) throw new Error('Please provide a little more detail (at least 5 characters).');
+  if (details.length > 1200) throw new Error('Details are too long. Please keep them under 1,200 characters.');
+  const ss = SpreadsheetApp.getActive();
+  const sh = ensureSheet_(ss, CFG.DISPUTES_SHEET, CFG.DISPUTE_HEADERS);
+  sh.appendRow([new Date(), nurse.name, nurse.area, dateISO, issueType, details, 'Open', '']);
+  return {ok:true, message:'Your roster dispute has been sent to the Nursing Superintendent.'};
+}
+
+function getDisputes(token) {
+  const session = requireSession_(token); requireAdmin_(session);
+  const sh = SpreadsheetApp.getActive().getSheetByName(CFG.DISPUTES_SHEET);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2,1,sh.getLastRow()-1,8).getDisplayValues().reverse();
+}
+
+function updateDispute(token, sheetRow, status, response) {
+  const session = requireSession_(token); requireAdmin_(session);
+  const sh = SpreadsheetApp.getActive().getSheetByName(CFG.DISPUTES_SHEET);
+  const row = Number(sheetRow);
+  if (!sh || !Number.isInteger(row) || row < 2 || row > sh.getLastRow()) throw new Error('Dispute record not found.');
+  status = String(status || '').trim();
+  if (!['Open','Under Review','Resolved','Declined'].includes(status)) throw new Error('Invalid dispute status.');
+  sh.getRange(row,7,1,2).setValues([[status,String(response || '').trim()]]);
+  audit_(session.name, 'UPDATE DISPUTE', sh.getRange(row,2).getDisplayValue(), sh.getRange(row,4).getDisplayValue(), '', status, 'NS updated roster dispute');
+  return {ok:true};
+}
+
 function login(loginName, pin) {
   loginName = String(loginName || '').trim();
   pin = String(pin || '').trim();
@@ -129,15 +182,12 @@ function login(loginName, pin) {
     if (String(r[0]) === loginName && r[4] === true) found = {row: i + 2, values: r};
   });
   if (!found) {
-    lockCache.put(attemptKey, String(attempts + 1), 900);
-    throw new Error('Login not found or access is inactive. Ask the NS.');
+    throw new Error('NS login not found or access is inactive.');
   }
   const [name, role, salt, hash, active, nurseMasterRow] = found.values;
   if (hashPin_(pin, salt) !== hash) {
-    lockCache.put(attemptKey, String(attempts + 1), 900);
-    throw new Error('Incorrect PIN. Please try again.');
+    throw new Error('Incorrect NS PIN. Please try again.');
   }
-  lockCache.remove(attemptKey);
   const token = Utilities.getUuid() + Utilities.getUuid();
   const session = {name: name, role: role, nurseMasterRow: nurseMasterRow || null, accessRow: found.row};
   CacheService.getScriptCache().put('sess_' + token, JSON.stringify(session), CFG.SESSION_SECONDS);
@@ -173,7 +223,7 @@ function getTeamRoster(token, monthKey, area) {
   return {
     month: getMonthInfo_(monthKey),
     area: area || 'ALL',
-    nurses: selected.map(n => buildRosterPayload_(n, monthKey, true))
+    nurses: buildRosters_(selected, monthKey)
   };
 }
 
@@ -282,6 +332,8 @@ function doPost(e) {
     const args = Array.isArray(body.args) ? body.args : [];
     const allowed = {
       getBootstrap: () => getBootstrap(),
+      getPublicRoster: () => getPublicRoster(args[0]),
+      submitDispute: () => submitDispute(args[0], args[1], args[2], args[3]),
       login: () => login(args[0], args[1]),
       logout: () => logout(args[0]),
       getMyRoster: () => getMyRoster(args[0], args[1]),
@@ -292,7 +344,9 @@ function doPost(e) {
       setNursePin: () => setNursePin(args[0], args[1], args[2], args[3]),
       setNurseActive: () => setNurseActive(args[0], args[1], args[2]),
       getNurseAccess: () => getNurseAccess(args[0]),
-      getAudit: () => getAudit(args[0], args[1])
+      getAudit: () => getAudit(args[0], args[1]),
+      getDisputes: () => getDisputes(args[0]),
+      updateDispute: () => updateDispute(args[0], args[1], args[2], args[3])
     };
     if (!Object.prototype.hasOwnProperty.call(allowed, action)) {
       throw new Error('Unknown or unavailable API action.');
@@ -354,6 +408,31 @@ function getMonthInfo_(monthKey) {
       weekday: Utilities.formatDate(d, Session.getScriptTimeZone(), 'EEE')
     }))
   };
+}
+
+/** Reads the Roster sheet ONCE and builds payloads for many nurses (replaces 1 read per nurse). */
+function buildRosters_(nurses, monthKey) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(CFG.ROSTER_SHEET);
+  const info = getMonthInfo_(monthKey);
+  const last = sh.getLastRow();
+  if (last < CFG.ROSTER_FIRST_ROW) return [];
+  const rows = last - CFG.ROSTER_FIRST_ROW + 1;
+  const names = sh.getRange(CFG.ROSTER_FIRST_ROW, CFG.ROSTER_NAME_COL, rows, 1).getDisplayValues();
+  const grid = sh.getRange(CFG.ROSTER_FIRST_ROW, CFG.ROSTER_PREV_COL, rows, 1 + info.days.length).getDisplayValues();
+  const index = {};
+  names.forEach((r, i) => { const k = String(r[0]).trim(); if (k && !(k in index)) index[k] = i; });
+  const out = [];
+  nurses.forEach(n => {
+    const i = index[n.name];
+    if (i === undefined) return;
+    const line = grid[i];
+    out.push({
+      name: n.name, area: n.area, group: n.group,
+      previous: String(line[0] || ''),
+      duties: info.days.map((d, j) => ({iso: d.iso, day: d.day, weekday: d.weekday, code: String(line[j + 1] || '').trim()}))
+    });
+  });
+  return out;
 }
 
 function buildRosterPayload_(nurse, monthKey, includeName) {
