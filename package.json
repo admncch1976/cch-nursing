@@ -1,8 +1,6 @@
 {
-  "name": "cch-nursing-roster-netlify",
-  "version": "1.0.0",
+  "name": "cch-nursing-roster-vercel",
+  "version": "2.0.0",
   "private": true,
-  "scripts": {
-    "build": "echo 'Static CCH Nursing Roster site ready for Netlify'"
-  }
+  "engines": { "node": "20.x" }
 }

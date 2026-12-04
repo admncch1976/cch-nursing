@@ -19,6 +19,9 @@ const CFG = {
   ACCESS_SHEET: 'App Access',
   AUDIT_SHEET: 'App Audit',
   DISPUTES_SHEET: 'Roster Disputes',
+  ARCHIVE_SHEET: 'Roster Archive',   // monthly archive: A=month, C=nurse, F=prev day, G..AK = days 1-31
+  ARCHIVE_FIRST_ROW: 5,
+  ARCHIVE_COL: {MONTH: 1, NAME: 3, PREV: 6, FIRST_DAY: 7},
   NURSES_FIRST_ROW: 6,
   ROSTER_FIRST_ROW: 9,
   NAME_COL: 2,
@@ -33,11 +36,12 @@ const CFG = {
   DISPUTE_HEADERS: ['Submitted At', 'Nurse Name', 'Department', 'Duty Date', 'Issue Type', 'Details', 'Status', 'NS Response'],
   SESSION_SECONDS: 21600,
   ADMIN_LOGIN: 'Nursing Superintendent (NS)',
-  DUTY_CODES: ['M', 'E', 'N', 'D12', 'N12', 'PNO', 'WO', 'CO', 'CL', 'AL', 'SL', ''],
+  DUTY_CODES: ['M', 'E', 'N', 'GEN', 'D12', 'N12', 'PNO', 'WO', 'CO', 'CL', 'AL', 'SL', 'OL', 'LOP', ''],
   CODE_LABELS: {
     M: 'Morning · 07:00–15:00',
     E: 'Evening · 15:00–23:00',
     N: 'Night · 23:00–07:00',
+    GEN: 'General · 08:00–17:00',
     D12: '12-hour Day · 07:00–19:00',
     N12: '12-hour Night · 19:00–07:00',
     PNO: 'Post-Night Recovery OFF',
@@ -45,7 +49,9 @@ const CFG = {
     CO: 'Compensatory OFF',
     CL: 'Casual Leave',
     AL: 'Annual / Earned Leave',
-    SL: 'Sick Leave'
+    SL: 'Sick Leave',
+    OL: 'Official Leave (CLST / CLHTC / Vellore / Lalitpur)',
+    LOP: 'Loss of Pay'
   }
 };
 
@@ -118,22 +124,30 @@ function getBootstrap() {
     hospital: 'Chinchpada Christian Hospital',
     adminLogin: CFG.ADMIN_LOGIN,
     nurses: nurses.map(n => ({name: n.name, area: n.area})),
+    months: listMonths_(),
+    activeMonth: getMonthInfo_('').key,
     codes: CFG.DUTY_CODES.filter(Boolean).map(c => ({code: c, label: CFG.CODE_LABELS[c] || c}))
   };
 }
 
-/** Public read-only roster. No nurse PIN is required. One bulk sheet read (fast). */
+/** Public read-only roster. No nurse PIN is required. */
 function getPublicRoster(monthKey) {
   const nurses = getNurses_();
   const areas = [...new Set(nurses.map(n => n.area).filter(Boolean))].sort();
+  const r = getRosterPayloads_(monthKey, nurses);
   return {
-    month: getMonthInfo_(monthKey),
+    month: r.month,
+    months: listMonths_(),
     areas: areas,
-    nurses: buildRosters_(nurses, monthKey),
+    nurses: r.list,
     codes: CFG.DUTY_CODES.filter(Boolean).map(c => ({code:c, label:CFG.CODE_LABELS[c] || c}))
   };
 }
 
+/** Months available to view: the live Roster month plus every month stored in Roster Archive. */
+function getMonths() { return listMonths_(); }
+
+/** Anyone with the app link can submit a roster dispute; only NS can view it. */
 function submitDispute(nurseName, dateISO, issueType, details) {
   nurseName = String(nurseName || '').trim();
   dateISO = String(dateISO || '').trim();
@@ -204,7 +218,10 @@ function getMyRoster(token, monthKey) {
   if (session.role !== 'NURSE') throw new Error('This view is for nurse accounts.');
   const nurse = getNurses_().find(n => n.masterRow === Number(session.nurseMasterRow));
   if (!nurse) throw new Error('Nurse record not found. Contact the NS.');
-  return buildRosterPayload_(nurse, monthKey, false);
+  const r = getRosterPayloads_(monthKey, [nurse]);
+  const p = r.list[0];
+  p.month = r.month;
+  return p;
 }
 
 function getTeamRoster(token, monthKey, area) {
@@ -220,10 +237,11 @@ function getTeamRoster(token, monthKey, area) {
   } else {
     throw new Error('Not authorised.');
   }
+  const r = getRosterPayloads_(monthKey, selected);
   return {
-    month: getMonthInfo_(monthKey),
+    month: r.month,
     area: area || 'ALL',
-    nurses: buildRosters_(selected, monthKey)
+    nurses: r.list
   };
 }
 
@@ -245,24 +263,42 @@ function saveDuty(token, nurseName, dateISO, code) {
   code = String(code || '').trim().toUpperCase();
   if (!CFG.DUTY_CODES.includes(code)) throw new Error('Invalid duty code.');
   const date = parseISODate_(dateISO);
+  if (Utilities.formatDate(date, Session.getScriptTimeZone(), 'yyyy-MM-dd') !== String(dateISO)) throw new Error('Invalid date.');
   const nurse = getNurses_().find(n => n.name === nurseName);
   if (!nurse) throw new Error('Nurse not found.');
-  const roster = SpreadsheetApp.getActive().getSheetByName(CFG.ROSTER_SHEET);
-  const row = findRosterRow_(roster, nurse.name);
-  const col = findDateColumn_(roster, date);
-  if (!row || !col) throw new Error('The selected date is outside the active roster month.');
-  const cell = roster.getRange(row, col);
+  const dateKey = String(dateISO).slice(0, 7);
+  const live = getMonthInfo_('');
+  let cell, where = 'live roster';
+  if (dateKey === live.key) {
+    const roster = SpreadsheetApp.getActive().getSheetByName(CFG.ROSTER_SHEET);
+    const row = findRosterRow_(roster, nurse.name);
+    const col = findDateColumn_(roster, date);
+    if (!row || !col) throw new Error('The selected date is outside the active roster month.');
+    cell = roster.getRange(row, col);
+  } else {
+    // Archived month: correct the stored record in Roster Archive.
+    const info = monthInfoFromKey_(dateKey, 'archive');
+    const dayNum = Number(String(dateISO).slice(8, 10));
+    if (!(dayNum >= 1 && dayNum <= info.days.length)) throw new Error('That date does not exist in the selected month.');
+    const arch = readArchive_();
+    const rec = arch.rows.find(r => r.key === dateKey && r.name === nurse.name);
+    if (!rec) throw new Error('No archived roster record exists for ' + nurse.name + ' in ' + info.label + '.');
+    cell = arch.sh.getRange(rec.row, CFG.ARCHIVE_COL.FIRST_DAY + dayNum - 1);
+    where = 'archive ' + dateKey;
+  }
   const oldCode = String(cell.getDisplayValue() || '');
   cell.setValue(code);
   SpreadsheetApp.flush();
-  audit_(session.name, 'UPDATE DUTY', nurse.name, date, oldCode, code, 'Updated through web app');
+  audit_(session.name, 'UPDATE DUTY', nurse.name, dateISO, oldCode, code, 'Updated through web app (' + where + ')');
   return {ok: true, oldCode: oldCode, newCode: code};
 }
 
 function publishRoster(token, monthKey) {
   const session = requireSession_(token);
   requireAdmin_(session);
-  const info = getMonthInfo_(monthKey);
+  const live = getMonthInfo_('');
+  if (monthKey && monthKey !== live.key) throw new Error('Archived months are already final and cannot be published.');
+  const info = live;
   const props = PropertiesService.getScriptProperties();
   props.setProperty('CCH_PUBLISHED_' + info.key, new Date().toISOString());
   audit_(session.name, 'PUBLISH ROSTER', '', '', '', '', 'Published roster for ' + info.label);
@@ -332,6 +368,7 @@ function doPost(e) {
     const args = Array.isArray(body.args) ? body.args : [];
     const allowed = {
       getBootstrap: () => getBootstrap(),
+      getMonths: () => getMonths(),
       getPublicRoster: () => getPublicRoster(args[0]),
       submitDispute: () => submitDispute(args[0], args[1], args[2], args[3]),
       login: () => login(args[0], args[1]),
@@ -402,6 +439,7 @@ function getMonthInfo_(monthKey) {
     label: Utilities.formatDate(firstDate, Session.getScriptTimeZone(), 'MMMM yyyy'),
     year: firstDate.getFullYear(),
     month: firstDate.getMonth(),
+    kind: 'live',
     days: valid.map(d => ({
       iso: Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd'),
       day: d.getDate(),
@@ -410,46 +448,98 @@ function getMonthInfo_(monthKey) {
   };
 }
 
-/** Reads the Roster sheet ONCE and builds payloads for many nurses (replaces 1 read per nurse). */
-function buildRosters_(nurses, monthKey) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(CFG.ROSTER_SHEET);
-  const info = getMonthInfo_(monthKey);
-  const last = sh.getLastRow();
-  if (last < CFG.ROSTER_FIRST_ROW) return [];
-  const rows = last - CFG.ROSTER_FIRST_ROW + 1;
-  const names = sh.getRange(CFG.ROSTER_FIRST_ROW, CFG.ROSTER_NAME_COL, rows, 1).getDisplayValues();
-  const grid = sh.getRange(CFG.ROSTER_FIRST_ROW, CFG.ROSTER_PREV_COL, rows, 1 + info.days.length).getDisplayValues();
-  const index = {};
-  names.forEach((r, i) => { const k = String(r[0]).trim(); if (k && !(k in index)) index[k] = i; });
-  const out = [];
-  nurses.forEach(n => {
-    const i = index[n.name];
-    if (i === undefined) return;
-    const line = grid[i];
-    out.push({
+/** Month key (yyyy-MM) of the roster currently held in the Roster sheet. */
+function getRosterPayloads_(monthKey, nurses) {
+  const live = getMonthInfo_('');
+  if (!monthKey || monthKey === live.key) {
+    return {month: live, list: readLivePayloads_(live, nurses)};
+  }
+  const entry = listMonths_().find(m => m.key === monthKey);
+  if (!entry) throw new Error('No roster is stored for that month.');
+  const info = monthInfoFromKey_(monthKey, entry.kind);
+  const byName = {};
+  readArchive_().rows.forEach(r => { if (r.key === monthKey) byName[r.name] = r; });
+  const list = nurses.map(n => {
+    const rec = byName[n.name];
+    return {
       name: n.name, area: n.area, group: n.group,
-      previous: String(line[0] || ''),
-      duties: info.days.map((d, j) => ({iso: d.iso, day: d.day, weekday: d.weekday, code: String(line[j + 1] || '').trim()}))
-    });
+      previous: rec ? rec.prev : '',
+      duties: info.days.map((d, i) => ({
+        iso: d.iso, day: d.day, weekday: d.weekday,
+        code: rec ? String(rec.vals[CFG.ARCHIVE_COL.FIRST_DAY - 1 + i] || '').trim() : ''
+      }))
+    };
   });
-  return out;
+  return {month: info, list: list};
 }
 
-function buildRosterPayload_(nurse, monthKey, includeName) {
+/** Reads the live Roster sheet once for all requested nurses (fast bulk read). */
+function readLivePayloads_(info, nurses) {
   const sh = SpreadsheetApp.getActive().getSheetByName(CFG.ROSTER_SHEET);
-  const info = getMonthInfo_(monthKey);
-  const row = findRosterRow_(sh, nurse.name);
-  if (!row) throw new Error('Could not find ' + nurse.name + ' on the Roster sheet.');
-  const previous = String(sh.getRange(row, CFG.ROSTER_PREV_COL).getDisplayValue() || '');
-  const raw = sh.getRange(row, CFG.ROSTER_FIRST_DAY_COL, 1, info.days.length).getDisplayValues()[0];
-  return {
-    name: includeName ? nurse.name : nurse.name,
-    area: nurse.area,
-    group: nurse.group,
-    previous: previous,
-    month: info,
-    duties: info.days.map((d, i) => ({...d, code: String(raw[i] || '').trim()}))
-  };
+  const last = sh.getLastRow();
+  const cnt = last - CFG.ROSTER_FIRST_ROW + 1;
+  const names = sh.getRange(CFG.ROSTER_FIRST_ROW, CFG.ROSTER_NAME_COL, cnt, 1).getDisplayValues();
+  const prevs = sh.getRange(CFG.ROSTER_FIRST_ROW, CFG.ROSTER_PREV_COL, cnt, 1).getDisplayValues();
+  const days = sh.getRange(CFG.ROSTER_FIRST_ROW, CFG.ROSTER_FIRST_DAY_COL, cnt, info.days.length).getDisplayValues();
+  return nurses.map(n => {
+    const idx = names.findIndex(r => String(r[0]).trim() === n.name);
+    if (idx < 0) throw new Error('Could not find ' + n.name + ' on the Roster sheet.');
+    return {
+      name: n.name, area: n.area, group: n.group,
+      previous: String(prevs[idx][0] || ''),
+      duties: info.days.map((d, i) => ({iso: d.iso, day: d.day, weekday: d.weekday, code: String(days[idx][i] || '').trim()}))
+    };
+  });
+}
+
+/** Roster Archive helpers ------------------------------------------------ */
+function monthKeyFromCell_(v) {
+  const d = (v instanceof Date) ? v : new Date(v);
+  if (isNaN(d.getTime())) return '';
+  return Utilities.formatDate(d, SpreadsheetApp.getActive().getSpreadsheetTimeZone(), 'yyyy-MM');
+}
+
+function readArchive_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(CFG.ARCHIVE_SHEET);
+  if (!sh || sh.getLastRow() < CFG.ARCHIVE_FIRST_ROW) return {sh: sh, rows: []};
+  const n = sh.getLastRow() - CFG.ARCHIVE_FIRST_ROW + 1;
+  const vals = sh.getRange(CFG.ARCHIVE_FIRST_ROW, 1, n, CFG.ARCHIVE_COL.FIRST_DAY - 1 + 31).getValues();
+  const rows = [];
+  vals.forEach((v, i) => {
+    const key = monthKeyFromCell_(v[CFG.ARCHIVE_COL.MONTH - 1]);
+    const name = String(v[CFG.ARCHIVE_COL.NAME - 1] || '').trim();
+    if (!key || !name) return;
+    rows.push({row: CFG.ARCHIVE_FIRST_ROW + i, key: key, name: name, prev: String(v[CFG.ARCHIVE_COL.PREV - 1] || '').trim(), vals: v});
+  });
+  return {sh: sh, rows: rows};
+}
+
+function monthInfoFromKey_(key, kind) {
+  const y = Number(key.slice(0, 4)), m = Number(key.slice(5, 7));
+  const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const wk = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const n = new Date(y, m, 0).getDate();
+  const days = [];
+  for (let d = 1; d <= n; d++) {
+    days.push({iso: key + '-' + ('0' + d).slice(-2), day: d, weekday: wk[new Date(y, m - 1, d).getDay()]});
+  }
+  return {key: key, label: names[m - 1] + ' ' + y, year: y, month: m - 1, kind: kind, days: days};
+}
+
+/** Live month + every archived month that contains at least one duty entry, oldest first. */
+function listMonths_() {
+  const liveKey = getMonthInfo_('').key;
+  const kinds = {};
+  kinds[liveKey] = 'live';
+  readArchive_().rows.forEach(r => {
+    if (kinds[r.key]) return;
+    const hasDuty = r.vals.slice(CFG.ARCHIVE_COL.FIRST_DAY - 1).some(v => String(v || '').trim() !== '');
+    if (hasDuty) kinds[r.key] = r.key > liveKey ? 'base' : 'archive';
+  });
+  return Object.keys(kinds).sort().map(k => {
+    const info = monthInfoFromKey_(k, kinds[k]);
+    return {key: k, label: info.label, kind: kinds[k]};
+  });
 }
 
 function findRosterRow_(sh, name) {
