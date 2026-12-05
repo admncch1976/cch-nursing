@@ -1,14 +1,12 @@
 # CCH Nursing Roster — Vercel PWA + Google Apps Script backend (v2)
 
-## New look (v2.1) – colourful, phone-first
-- Teal header with ✚ logo, **⟳ refresh** and a month switcher (‹ December 2026 ›) with a badge: *Current roster*, *Archive* or *Planned*.
-- **Bottom tabs:** 👤 **My Duty** · 🏥 **Department** · ⚙️ **More**.
-- **My Duty:** pick your name once (remembered on the phone). A big colour card shows *today's* duty and the next duty, then coloured shift totals and a calendar / list.
-- **Department:** coloured department chips, a day strip, "who is on Morning / Evening / Night / Off / Leave" for the chosen day, and the full month grid (tap a name to open that nurse).
-- **More:** roster concern form, colour guide (all codes incl. `OL`, `GEN`, `LOP`) and NS login.
-- **NS mode:** tabs 📊 Overview · ✏️ Roster · 📩 Disputes · ⚙️ More. In *Roster*, tap any cell and choose the new duty from big coloured buttons (saved instantly, also for archive months). *More* has change history and log out.
-- Per-nurse PIN management was removed from the screen (nurses no longer sign in); the backend actions are still available.
-- Works on Netlify too: use the same `index.html`, and set `config.js` to `window.CCH_API_URL = '/.netlify/functions/api';`.
+## Interface (v3) – your favourite design, more colourful
+- Same layout as the Netlify version you liked: gradient header, emoji calendar, big *Today* card, **Next duty** and **Next day off** cards, 👤 My Duty · 🏥 Department · ⚙️ More tabs.
+- **New:** friendly greeting, "Tomorrow / In 4 days" on the next-duty cards, a team-today strip (☀️ 1 · 🌇 1 · 🌙 1 …), colourful gradient shift colours, department colours + emojis, count tiles for the selected day, floating animation on the today emoji.
+- **Months:** tap the month name for a picker (🟢 Current · 🗂️ Archive · 📝 Planned) or use ‹ ›. Archived months show "First duty / First day off" instead of "Next".
+- **New codes:** 📋 `OL` Official leave, 🏢 `GEN` General, 💸 `LOP` Loss of pay.
+- **NS dashboard:** month switcher (archive months included), colourful duty-mix bars, and **tap-a-cell editing** with a big coloured code picker that saves instantly.
+- Works on Netlify too: same `index.html`, with `config.js` set to `window.CCH_API_URL = '/.netlify/functions/api';`.
 
 ## What changed in v2
 - **Vercel instead of Netlify.** `api/gas.js` is a Vercel Serverless Function that proxies the browser to Apps Script (no CORS problems, Apps Script URL stays private). `vercel.json` replaces `netlify.toml`; `_redirects` and `netlify/` are no longer needed.
@@ -23,7 +21,7 @@
 |---|---|
 | `index.html`, `config.js`, `manifest.webmanifest`, `sw.js`, icons | Front end (PWA) |
 | `api/gas.js` | Vercel function → Apps Script proxy (action allow-list, size limit, 25 s timeout) |
-| `vercel.json`, `package.json` | Vercel settings (Node 20, security headers, no-store on `/api`) |
+| `vercel.json`, `package.json` | Vercel settings (Node 26, security headers, no-store on `/api`) |
 | `Code.gs` | Apps Script backend |
 | `workbook/…Updated_Archive.xlsx` | Workbook containing the Sep–Nov 2026 archive and the OL code |
 

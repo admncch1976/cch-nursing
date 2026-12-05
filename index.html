@@ -9,402 +9,386 @@
 <link rel="icon" type="image/png" href="./favicon.png">
 <title>CCH Nursing Roster</title>
 <style>
-:root{--teal:#0f766e;--teal2:#14b8a6;--ink:#10253a;--muted:#64748b;--line:#e2e8f0;--bg:#effaf8;--card:#fff}
+:root{--ink:#1b2437;--muted:#6b7689;--line:#e6ebf3;--bg:#eef4fb;--teal:#0f766e;--blue:#1d4ed8;--card:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+body{margin:0;background:radial-gradient(900px 400px at 100% -50px,#e9defb55,transparent),radial-gradient(700px 360px at -10% 120px,#cdf5ee66,transparent),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:92px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:2px solid #d9e1ee;border-radius:14px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#14b8a6;box-shadow:0 0 0 3px #14b8a633}
 .hidden{display:none!important}
 /* header */
-.top{background:linear-gradient(135deg,#0f766e,#0d9488 55%,#2dd4bf);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 58px;border-radius:0 0 28px 28px;box-shadow:0 10px 26px #0f766e33}
-.toprow{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:13px;background:#fff;color:#dc2626;display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 4px 12px #0003}
-.ttl{flex:1;min-width:0}.ttl b{display:block;font-size:18px;letter-spacing:.2px}.ttl span{font-size:12px;opacity:.85}
-.ibtn{min-width:42px;height:42px;padding:0 12px;border-radius:13px;background:#ffffff26;color:#fff;font-size:18px;font-weight:700;display:grid;place-items:center}
-.ibtn.txt{font-size:12px}.spin{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.nsbadge{background:#fde68a;color:#78350f;font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px}
-/* month bar */
-.monthbar{max-width:728px;margin:-36px auto 12px;padding:8px;background:#fff;border-radius:20px;box-shadow:0 8px 22px #0f172a1a;display:flex;align-items:center;gap:8px;position:relative}
-.mb{width:44px;height:44px;border-radius:14px;background:#ccfbf1;color:var(--teal);font-size:22px;font-weight:900;flex:none}
-.mb:disabled{opacity:.35}
-.msel{flex:1;min-width:0;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;border:0;background:transparent;font-size:17px;font-weight:800;color:var(--ink);padding:8px 4px}
-.mtag{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px;background:#d1fae5;color:#065f46;white-space:nowrap;box-shadow:0 2px 6px #0002}
-.mtag.archive{background:#fde68a;color:#78350f}.mtag.base{background:#e0e7ff;color:#3730a3}
-/* layout */
-main{max-width:760px;margin:0 auto;padding:6px 12px 20px}
-.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px #0f172a10}
-.card h2{margin:0 0 4px;font-size:18px}.sub{color:var(--muted);font-size:13px;margin-bottom:10px}
-.lbl{display:block;font-size:12px;font-weight:800;color:#475569;margin:12px 0 6px}.lbl:first-child{margin-top:0}
-select,input,textarea{width:100%;padding:13px 12px;border:2px solid #e2e8f0;border-radius:14px;background:#fff;outline:none;font-size:15px}
-select:focus,input:focus,textarea:focus{border-color:var(--teal2);box-shadow:0 0 0 3px #14b8a633}
-.btn{display:block;width:100%;padding:14px;border-radius:14px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6);margin-top:14px;box-shadow:0 6px 14px #0f766e33}
-.btn.alt{background:#ccfbf1;color:var(--teal);box-shadow:none}.btn.red{background:linear-gradient(135deg,#dc2626,#f97316)}.btn.sm{width:auto;display:inline-block;padding:9px 14px;font-size:13px;margin-top:8px}
-.note{padding:12px;border-radius:14px;background:#e0f2fe;color:#075985;font-size:13px;margin-top:10px}.note.err{background:#fee2e2;color:#991b1b}.note.ok{background:#dcfce7;color:#166534}
-.empty{text-align:center;color:var(--muted);padding:34px 14px;font-size:14px}.empty b{display:block;font-size:40px;margin-bottom:6px}
-.seg{display:flex;background:#e2e8f0;border-radius:14px;padding:4px;margin:2px 0 12px}.seg button{flex:1;padding:9px;border-radius:11px;font-weight:800;font-size:13px;color:#475569}.seg button.on{background:#fff;color:var(--teal);box-shadow:0 2px 8px #0002}
+.top{background:linear-gradient(135deg,#0f766e,#1d4ed8 65%,#7c3aed);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 58px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.top:before,.top:after{content:"";position:absolute;border-radius:50%;background:#ffffff14}
+.top:before{width:200px;height:200px;right:-60px;top:-90px}.top:after{width:130px;height:130px;left:-40px;bottom:-60px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px}.brand small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.logo{width:38px;height:38px;border-radius:12px;background:#fff;color:#e11d48;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 4px 12px #0004}
+.ibtn{background:#ffffff2e;border-radius:12px;width:38px;height:38px;color:#fff;font-size:18px;backdrop-filter:blur(4px)}
+.ibtn.spin{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.monthbar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;position:relative;z-index:1}
+.mcol{min-width:160px;text-align:center}
+.mlbl{background:none;color:#fff;font-weight:850;font-size:19px;padding:2px 6px}.mlbl:after{content:" ▾";font-size:11px;opacity:.8}
+.mtag{display:inline-block;margin-top:3px;font-size:10px;font-weight:800;padding:3px 10px;border-radius:12px;background:#bbf7d0;color:#14532d;letter-spacing:.3px}
+.mtag.archive{background:#fde68a;color:#78350f}.mtag.base{background:#ddd6fe;color:#4c1d95}
+.wrap{max-width:900px;margin:-40px auto 0;padding:0 12px;position:relative;z-index:2}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #1b24371a}
+h2{font-size:16px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+/* duty colours (pastel gradients) */
+.k-M{background:linear-gradient(135deg,#ffe99b,#ffc94d);color:#6b4200}.k-E{background:linear-gradient(135deg,#ffc9a1,#ff9d63);color:#7a2d00}
+.k-N{background:linear-gradient(135deg,#9d8ff9,#6f5cf0);color:#fff}.k-GEN{background:linear-gradient(135deg,#a9d4ff,#6db3fb);color:#0b3a73}
+.k-D12{background:linear-gradient(135deg,#d3f27f,#b2dc4a);color:#3b5400}.k-N12{background:linear-gradient(135deg,#5b5ee6,#3b3dc4);color:#fff}
+.k-PNO{background:linear-gradient(135deg,#a9e6dc,#7fd3c6);color:#08463e}.k-WO{background:linear-gradient(135deg,#b4eec3,#82d99b);color:#14532d}
+.k-CO{background:linear-gradient(135deg,#9be0f5,#66c8e6);color:#0b4a63}.k-CL{background:linear-gradient(135deg,#ffd0df,#ffa6c1);color:#8a1038}
+.k-AL{background:linear-gradient(135deg,#f9b4e6,#ee82cf);color:#701a5a}.k-SL{background:linear-gradient(135deg,#ffb0b0,#ff7d7d);color:#7a0f0f}
+.k-OL{background:linear-gradient(135deg,#e6ccff,#c79bff);color:#4c1d95}.k-LOP{background:linear-gradient(135deg,#e7e2dc,#c9c2b8);color:#44403c}
+.k-none{background:#eef0f5;color:#9aa3b2}.k-x{background:#dbe3f0;color:#334}
 /* hero */
-.hero{border-radius:26px;padding:20px 20px 18px;color:#fff;position:relative;overflow:hidden;margin-bottom:14px;box-shadow:0 10px 24px #0f172a22}
-.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:#ffffff26}
-.hero small{display:block;font-weight:700;opacity:.9;font-size:13px}.hero .big{font-size:34px;font-weight:900;margin:6px 0 2px;display:flex;align-items:center;gap:10px}.hero .big i{font-style:normal;font-size:40px}
-.hero .tm{font-size:15px;font-weight:700;opacity:.95}.hero .nx{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff55;font-size:13px;font-weight:700}
-/* chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.sc{flex:none;min-width:78px;border-radius:16px;padding:10px 10px;text-align:center;box-shadow:0 3px 10px #0f172a14}.sc b{display:block;font-size:22px;line-height:1.1}.sc span{font-size:11px;font-weight:800}
-.dept{flex:none;padding:10px 14px;border-radius:30px;font-weight:800;font-size:13px;background:#fff;color:#334155;box-shadow:0 2px 8px #0f172a14;border:2px solid transparent;white-space:nowrap}
-.dept.on{color:#fff}
+.hero{border-radius:26px;padding:20px 18px;display:flex;align-items:center;gap:16px;margin-bottom:12px;box-shadow:0 12px 28px #1b243726;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:#ffffff33}
+.hero:before{content:"";position:absolute;right:40px;bottom:-60px;width:110px;height:110px;border-radius:50%;background:#ffffff22}
+.hero .big{font-size:58px;line-height:1;filter:drop-shadow(0 6px 8px #0003);animation:fl 3.2s ease-in-out infinite;position:relative;z-index:1}@keyframes fl{50%{transform:translateY(-5px)}}
+.hero>div{position:relative;z-index:1}
+.hero .t1{font-size:12px;font-weight:800;opacity:.82;text-transform:uppercase;letter-spacing:.7px}.hero .t2{font-size:28px;font-weight:900;line-height:1.1;margin:2px 0}.hero .t3{font-size:14px;font-weight:700;opacity:.88}
+.hello{display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(135deg,#fff,#f4f0ff)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.nx{border-radius:20px;padding:12px;box-shadow:0 6px 16px #1b24371c;position:relative;overflow:hidden}
+.nx .lb{display:block;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;opacity:.78}
+.nx .nr{display:flex;align-items:center;gap:10px;margin-top:6px}.nx .ni{font-size:34px;line-height:1;filter:drop-shadow(0 3px 4px #0003)}
+.nx b{display:block;font-size:15px;line-height:1.15}.nx small{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}
+.teamstrip{width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-radius:18px;padding:10px 12px;margin-bottom:12px;box-shadow:0 4px 14px #1b243714;font-size:13px;text-align:left}
+.teamstrip span{font-weight:800;margin-right:auto}.teamstrip b{background:#f1f5fb;border-radius:14px;padding:5px 9px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{border-radius:18px;padding:10px 4px;text-align:center;box-shadow:0 5px 14px #1b243714}.stat i{display:block;font-style:normal;font-size:18px;line-height:1.1}.stat b{display:block;font-size:23px;line-height:1.15}.stat span{font-size:10px;font-weight:800}
+.seg{display:flex;background:#e2eaf7;border-radius:16px;padding:4px;margin-bottom:12px}.seg button{flex:1;padding:10px;border-radius:12px;background:none;font-weight:800;color:#55627a;font-size:14px}.seg button.on{background:#fff;color:var(--teal);box-shadow:0 3px 10px #1b24371f}
 /* calendar */
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dow{text-align:center;font-size:11px;font-weight:800;color:#94a3b8;padding:2px 0}.dow.su{color:#f87171}
-.cell{border-radius:14px;background:#f8fafc;padding:4px 3px 5px;min-height:58px;text-align:center;position:relative}
-.cell .dn{display:block;font-size:11px;font-weight:800;color:#64748b;text-align:left;padding-left:3px}.cell.su .dn{color:#ef4444}
-.cell .bd{display:block;margin-top:3px;border-radius:9px;padding:6px 0;font-size:12px;font-weight:900}
-.cell.today{outline:3px solid var(--teal2);outline-offset:-1px;background:#f0fdfa}
-.cell.blank .bd{background:#e2e8f0;color:#94a3b8}
-.lrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;margin-bottom:6px;background:#f8fafc}.lrow.today{outline:3px solid var(--teal2);background:#f0fdfa}
-.ld{width:46px;text-align:center;flex:none}.ld b{display:block;font-size:20px;line-height:1}.ld span{font-size:11px;font-weight:800;color:#64748b}.ld.su b{color:#ef4444}
-.lb{flex:1;border-radius:13px;padding:10px 12px;font-weight:900;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}.lb small{font-weight:700;opacity:.9;font-size:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;font-size:10px;font-weight:800;color:#8793a8;padding:2px 0}.dow.s{color:#e11d48}
+.cd{border-radius:14px;min-height:66px;padding:4px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;box-shadow:0 2px 6px #1b24371a}
+.cd .n{font-size:11px;font-weight:800;opacity:.8;align-self:flex-start;margin-left:5px}.cd .i{font-size:20px;line-height:1}.cd .c{font-size:10px;font-weight:900;letter-spacing:.2px}
+.cd.today{outline:3px solid #0f172a;outline-offset:1px;animation:pulse 2s infinite}@keyframes pulse{50%{outline-color:#14b8a6}}
+.cd.sun .n{color:#e11d48;opacity:1}
+/* list */
+.week{font-size:11px;font-weight:900;color:#8793a8;text-transform:uppercase;letter-spacing:.6px;margin:14px 0 6px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;margin-bottom:6px;background:#f6f9fe}
+.row.today{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff}.row.today .muted{color:#cbd5e1}
+.row .d{width:44px;text-align:center}.row .d b{font-size:20px;display:block;line-height:1}.row .d span{font-size:10px;font-weight:800;opacity:.7}
+.row .m{flex:1}.row .m b{font-size:14px}.pill{border-radius:20px;padding:7px 12px;font-weight:850;font-size:12px;white-space:nowrap}
+.row.dim{opacity:.78}
 /* dept */
-.days{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
-.dchip{flex:none;width:46px;padding:7px 0;border-radius:14px;background:#fff;box-shadow:0 2px 8px #0f172a14;text-align:center;border:2px solid transparent}
-.dchip i{display:block;font-style:normal;font-size:10px;font-weight:800;color:#94a3b8}.dchip b{font-size:16px}.dchip.su b{color:#ef4444}.dchip.today{border-color:var(--teal2)}.dchip.on{background:var(--teal);color:#fff}.dchip.on i,.dchip.on b{color:#fff}
-.team{border-radius:18px;margin-bottom:10px;overflow:hidden;background:#fff;box-shadow:0 3px 12px #0f172a12}
-.team h3{margin:0;padding:10px 14px;font-size:14px;display:flex;justify-content:space-between}
-.pills{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 12px}.pill{padding:6px 11px;border-radius:20px;font-size:12px;font-weight:800;background:#f1f5f9;color:#334155}
-.mwrap{overflow-x:auto;border-radius:16px;background:#fff;box-shadow:0 3px 12px #0f172a12;-webkit-overflow-scrolling:touch}
-table.mx{border-collapse:separate;border-spacing:0;font-size:11px;min-width:100%}
-.mx th,.mx td{padding:3px 2px;text-align:center;white-space:nowrap}
-.mx th{background:#f8fafc;position:sticky;top:0;font-weight:800;color:#64748b;padding:6px 2px}.mx th i{display:block;font-style:normal;font-size:9px;color:#94a3b8}.mx th.su,.mx th.su i{color:#ef4444}.mx th.today{background:#ccfbf1;color:var(--teal)}.mx th.sel{background:var(--teal);color:#fff}.mx th.sel i{color:#fff}
-.mx td.nm,.mx th.nm{position:sticky;left:0;z-index:2;background:#fff;text-align:left;padding:6px 8px;font-weight:800;font-size:12px;min-width:112px;max-width:130px;overflow:hidden;text-overflow:ellipsis;box-shadow:2px 0 4px #0f172a12;color:#0f172a}
-.mx th.nm{background:#f8fafc;z-index:3}
-.mx tr.grp td{background:#f1f5f9;font-weight:900;font-size:11px;text-align:left;padding:6px 8px;color:#334155;position:sticky;left:0}
-.mc{display:block;min-width:30px;border-radius:8px;padding:6px 2px;font-weight:900;font-size:11px;margin:2px}.mc.edit{cursor:pointer}.mc.dim{background:#f1f5f9;color:#cbd5e1}
-.mx td.sel{background:#f0fdfa}
-/* legend */
-.lg{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9}.lg:last-child{border:0}.lg .bd{min-width:54px;border-radius:10px;padding:7px 4px;text-align:center;font-weight:900;font-size:12px}.lg b{font-size:14px}.lg small{display:block;color:var(--muted);font-size:12px}
-/* admin */
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat div{border-radius:16px;padding:12px;color:#fff;text-align:center}.stat b{display:block;font-size:24px}.stat span{font-size:11px;font-weight:800;opacity:.95}
-.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px;font-weight:800}.bar .t{width:66px}.bar .b{flex:1;height:16px;border-radius:9px;background:#f1f5f9;overflow:hidden}.bar .b i{display:block;height:100%;border-radius:9px}.bar .n{width:36px;text-align:right}
-.dcard{border-radius:18px;background:#f8fafc;padding:12px;margin-bottom:10px}.dcard .h{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14px}.st{font-size:11px;font-weight:800;padding:4px 9px;border-radius:12px;background:#fde68a;color:#78350f}.st.Resolved{background:#bbf7d0;color:#166534}.st.Declined{background:#fecaca;color:#991b1b}.st.Under{background:#bae6fd;color:#075985}
-.hrow{padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:13px}.hrow:last-child{border:0}.hrow small{color:var(--muted);display:block}
-/* bottom nav */
-.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px #0f172a1f;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:20;justify-content:center}
-.nav button{flex:1;max-width:200px;padding:8px 4px;border-radius:18px;color:#64748b;font-size:11px;font-weight:800}.nav button i{display:block;font-style:normal;font-size:23px;line-height:1.2}.nav button.on{background:#ccfbf1;color:var(--teal)}
-/* sheet + toast */
-.ov{position:fixed;inset:0;background:#0f172a80;z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#fff;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
-.sheet h3{margin:0 0 2px;font-size:17px}.sheet .sub{margin-bottom:12px}
-.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pick button{border-radius:16px;padding:12px 4px;font-weight:900;font-size:14px;line-height:1.25}.pick button small{display:block;font-size:10px;font-weight:700;opacity:.9}.pick button.cur{outline:4px solid #0f172a55}
-#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}#toast.show{opacity:1}
-@media(min-width:700px){.cell{min-height:70px}.cell .bd{font-size:13px}}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{border-radius:22px;padding:9px 14px;background:#e7edf7;font-weight:800;font-size:13px;white-space:nowrap;color:#44516a;flex:none}.chip.on{background:var(--teal);color:#fff;box-shadow:0 4px 12px #0003}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.dbtn{min-width:46px;border-radius:15px;padding:7px 0;background:#f1f5fb;text-align:center;font-size:10px;font-weight:800;color:#66738a;flex:none}.dbtn b{display:block;font-size:16px;color:var(--ink)}.dbtn.on{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff}.dbtn.on b{color:#fff}.dbtn.t{box-shadow:inset 0 -3px 0 #f59e0b}
+.tiles{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}
+.tile{flex:none;min-width:84px;border-radius:16px;padding:9px 10px;text-align:center;box-shadow:0 4px 12px #1b243714}.tile b{display:block;font-size:22px;line-height:1.1}.tile span{font-size:11px;font-weight:800}
+.grp{border-radius:18px;margin-bottom:10px;overflow:hidden;border:1px solid #0000000d;box-shadow:0 3px 10px #1b24370d}.grp .h{padding:10px 12px;font-weight:850;font-size:13px;display:flex;justify-content:space-between;align-items:center}.grp .h .ct{background:#ffffffaa;border-radius:12px;padding:2px 9px;font-size:12px}
+.grp .b{padding:8px 10px 10px;display:flex;flex-wrap:wrap;gap:6px;background:#ffffffb8}
+.pchip{border-radius:20px;padding:7px 11px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 1px 5px #1b243720}.pchip i{font-style:normal;font-weight:850;opacity:.6;margin-left:5px;font-size:11px}.pchip.me{outline:2px solid #0f172a}
+.gridwrap{overflow-x:auto;border-radius:12px}
+table.g{border-collapse:separate;border-spacing:2px;font-size:10px}
+table.g th{font-size:9px;color:#7a869b;font-weight:800;padding:2px 0;min-width:25px}table.g th b{display:block;font-size:11px;color:var(--ink)}
+table.g th.t{background:#fde68a;border-radius:6px}table.g th.s b{color:#e11d48}
+table.g td.nm{position:sticky;left:0;background:#fff;min-width:104px;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:800;padding-right:4px;z-index:1;text-align:left}
+table.g td.c{height:25px;text-align:center;font-weight:900;border-radius:7px;font-size:9px}
+table.g tr.me td.nm{color:var(--teal)}table.g td.c.ed{cursor:pointer}
+/* sheets & misc */
+.sheetbg{position:fixed;inset:0;background:#0f172a88;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px 14px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:#d3dbe8;margin:0 auto 12px}
+.btn{border-radius:16px;padding:13px 16px;font-weight:850;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;width:100%;margin-top:12px;box-shadow:0 6px 14px #0f766e33}.btn.s{width:auto;margin:0;padding:9px 13px;font-size:12px}.btn.gr{background:#e7edf7;color:#26324a;box-shadow:none}.btn.red{background:linear-gradient(135deg,#e11d48,#f97316)}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #1b243720;z-index:20;border-radius:22px 22px 0 0}
+.tabbar button{flex:1;background:none;padding:6px 0;font-size:11px;font-weight:800;color:#8793a8;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:16px}.tabbar button span{font-size:23px;filter:grayscale(1);opacity:.6;transition:transform .2s}.tabbar button.on{color:var(--teal);background:#d9f7f1}.tabbar button.on span{filter:none;opacity:1;transform:scale(1.15)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 16px;border-radius:16px;font-size:13px;z-index:80;max-width:90%;text-align:center}
+.notice{padding:12px;border-radius:14px;background:#e8f1ff;color:#1e4c93;font-size:13px;margin-top:10px}.notice.err{background:#ffe9ec;color:#a31d33}.notice.ok{background:#dcfce7;color:#166534}
+.legend{display:flex;flex-wrap:wrap;gap:6px}.legend .pill{font-size:11px;padding:6px 10px}
+.pick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#f6f8fc;border-radius:16px;padding:11px 12px;margin-bottom:6px;font-weight:700}.pick small{display:block;font-weight:500;color:var(--muted)}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:850;color:#fff;flex:none;box-shadow:0 3px 8px #0003}
+.sk{height:70px;border-radius:18px;background:linear-gradient(90deg,#e9eef7,#f6f8fc,#e9eef7);background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:10px}@keyframes sk{to{background-position:-200% 0}}
+label{display:block;font-size:12px;font-weight:800;color:#55627a;margin:12px 0 5px}
+.admhead{background:linear-gradient(135deg,#7c3aed,#1d4ed8);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px;display:flex;justify-content:space-between;align-items:center;border-radius:0 0 26px 26px}
+.admm{display:flex;align-items:center;gap:6px;margin-top:6px}.admm .ibtn{width:32px;height:32px;font-size:16px}.admm .mlbl{font-size:15px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:16px;margin-bottom:8px;font-weight:800;background:#f6f9fe}.mrow i{font-style:normal;font-size:24px}.mrow small{display:block;font-weight:600;opacity:.75;font-size:12px}.mrow.on{outline:3px solid #14b8a6;background:#e8fbf7}
+.mrow.live{background:linear-gradient(135deg,#d3f9e0,#b4efd0)}.mrow.archive{background:linear-gradient(135deg,#fff1c2,#fde08a)}.mrow.base{background:linear-gradient(135deg,#e9e3ff,#d4c9ff)}
+.cp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cp button{border-radius:18px;padding:12px 4px;font-weight:900;font-size:13px;line-height:1.2;box-shadow:0 4px 10px #1b243716}.cp button i{display:block;font-style:normal;font-size:26px}.cp button small{display:block;font-size:10px;font-weight:700;opacity:.85}.cp button.cur{outline:4px solid #0f172a}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px;font-weight:800}.bar .t{width:62px}.bar .b{flex:1;height:18px;border-radius:10px;background:#eef2f8;overflow:hidden}.bar .b i{display:block;height:100%;border-radius:10px}.bar .n{width:36px;text-align:right}
+@media(min-width:700px){.cd{min-height:80px}.dbtn{min-width:54px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="toprow">
-  <div class="logo">✚</div>
-  <div class="ttl"><b id="hTitle">CCH Nursing Roster</b><span id="hSub">Chinchpada Christian Hospital</span></div>
-  <span id="nsBadge" class="nsbadge hidden">NS</span>
-  <button class="ibtn" id="refreshBtn" data-act="refresh" aria-label="Refresh">⟳</button>
-  <button class="ibtn txt hidden" id="logoutBtn" data-act="logout">Log out</button>
-</div></header>
-<div class="monthbar" id="monthBar">
-  <button class="mb" data-act="prev" aria-label="Previous month">‹</button>
-  <select class="msel" id="monthSel" data-change="month" aria-label="Month"></select>
-  <button class="mb" data-act="next" aria-label="Next month">›</button>
-  <span id="mtag" class="mtag hidden"></span>
+<div id="app">
+<header class="top">
+  <div class="toprow">
+    <div class="brand"><span class="logo">✚</span><span>CCH Nursing Roster<small>Chinchpada Christian Hospital</small></span></div>
+    <button class="ibtn" id="rf" onclick="reload()" title="Refresh" aria-label="Refresh">⟳</button>
+  </div>
+  <div class="monthbar">
+    <button class="ibtn" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button>
+    <div class="mcol"><button class="mlbl" id="monthLbl" onclick="openMonths()">…</button><br><span id="monthTag" class="mtag hidden"></span></div>
+    <button class="ibtn" onclick="shiftMonth(1)" aria-label="Next month">›</button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="v-me"></section>
+  <section id="v-dept" class="hidden"></section>
+  <section id="v-more" class="hidden"></section>
+</main>
+<nav class="tabbar">
+  <button data-v="me" class="on" onclick="go('me')"><span>👤</span>My Duty</button>
+  <button data-v="dept" onclick="go('dept')"><span>🏥</span>Department</button>
+  <button data-v="more" onclick="go('more')"><span>⚙️</span>More</button>
+</nav>
 </div>
-<main id="main"><div class="empty"><b>⏳</b>Loading roster…</div></main>
-<nav class="nav" id="nav"></nav>
-<div id="ov" class="ov hidden" data-act="closeSheet"><div class="sheet" id="sheet"></div></div>
-<div id="toast"></div>
+
+<section id="adm" class="hidden">
+  <div class="admhead"><div><b style="font-size:17px">NS Dashboard</b>
+    <div class="admm"><button class="ibtn" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button><button class="mlbl" id="admMonth" onclick="openMonths()"></button><button class="ibtn" onclick="shiftMonth(1)" aria-label="Next month">›</button><span id="admTag" class="mtag hidden"></span></div></div>
+    <button class="btn s gr" onclick="adminLogout()">Log out</button></div>
+  <div class="wrap" style="margin-top:14px">
+    <div class="chips" id="admTabs"></div>
+    <div id="admBody"></div>
+  </div>
+</section>
+<div id="sheetHost"></div>
 
 <script src="./config.js"></script>
 <script>
-/* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const INFO={
+ M:{n:'Morning',t:'7 AM – 3 PM',i:'☀️',g:'morning'},E:{n:'Evening',t:'3 PM – 11 PM',i:'🌇',g:'evening'},N:{n:'Night',t:'11 PM – 7 AM',i:'🌙',g:'night'},
+ GEN:{n:'General',t:'8 AM – 5 PM',i:'🏢',g:'general'},D12:{n:'Long day',t:'7 AM – 7 PM',i:'🌞',g:'morning'},N12:{n:'Long night',t:'7 PM – 7 AM',i:'🌌',g:'night'},
+ PNO:{n:'Recovery off',t:'After night duty',i:'🛌',g:'off'},WO:{n:'Weekly off',t:'Rest day',i:'🌿',g:'off'},CO:{n:'Comp off',t:'Compensatory off',i:'🎁',g:'off'},
+ CL:{n:'Casual leave',t:'On leave',i:'🏖️',g:'leave'},AL:{n:'Annual leave',t:'On leave',i:'✈️',g:'leave'},SL:{n:'Sick leave',t:'On leave',i:'🤒',g:'leave'},
+ LOP:{n:'Loss of pay',t:'Leave without pay',i:'💸',g:'leave'},OL:{n:'Official leave',t:'CLST · Vellore · Lalitpur',i:'📋',g:'official'},
+ '':{n:'Not assigned',t:'Not on roster yet',i:'•',g:'none'}};
+const info=c=>INFO[c]||{n:c,t:'',i:'📋',g:'other'};
+const kc=c=>INFO[c]!==undefined?'k-'+(c||'none'):'k-x';
+const WORKG=['morning','evening','night','general'];
+const isWork=c=>WORKG.includes(info(c).g);
+const GROUPS=[['morning','☀️ Morning','7 AM – 3 PM','#fff3c4','#7a4b00'],['evening','🌇 Evening','3 PM – 11 PM','#ffe1cf','#8a3300'],['night','🌙 Night','11 PM – 7 AM','#e5e0ff','#4338ca'],['general','🏢 General','8 AM – 5 PM','#dcebff','#1e3a8a'],['off','🌿 Off / Rest','','#dff5e6','#14532d'],['leave','🏖️ On leave','','#ffe4ee','#8a1038'],['official','📋 Official leave','','#f1e4ff','#5b21b6'],['none','• Not assigned','','#eef0f5','#6b7689'],['other','📋 Other','','#eef0f5','#6b7689']];
+const HIDE_EMPTY=['none','other','leave','official','general'];
+const DEPT={surgical:['🩺','#0ea5e9'],medical:['💊','#10b981'],isolation:['😷','#f59e0b'],icu:['🫀','#ef4444'],ot:['🔬','#8b5cf6'],ward:['🛏️','#14b8a6'],prn:['🛏️','#14b8a6']};
+function dept(a){const k=String(a).toLowerCase();for(const x in DEPT)if(k.includes(x))return DEPT[x];return ['🏥','#0f766e']}
+const S={data:null,boot:null,months:[],me:ls('cch_me'),view:'me',mode:ls('cch_mode')||'cal',dutyOnly:false,dept:ls('cch_dept')||'',day:'',q:'',token:null,at:'ov',adm:null,loadedAt:0,edit:null};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ''}}
+function todayISO(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fmt(iso,o){return new Date(iso+'T00:00:00').toLocaleDateString('en-IN',o||{weekday:'short',day:'numeric',month:'short'})}
+function dayDiff(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
+function rel(iso,t){const d=dayDiff(t,iso);return d===0?'Today':d===1?'Tomorrow':d>1&&d<=14?'In '+d+' days':fmt(iso)}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
 function call(fn,...args){
   const api=window.CCH_API_URL||'';
-  if(!api)return Promise.reject(new Error('API endpoint is not configured. Check config.js.'));
-  return fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:fn,args:args}),cache:'no-store'})
-  .then(async r=>{
-    const raw=await r.text();let d;
-    try{d=JSON.parse(raw)}catch(e){throw new Error('The server returned an unexpected response ('+r.status+'). Please try again.')}
-    if(d.error)throw new Error(d.error);
-    if(!r.ok)throw new Error('Request failed ('+r.status+')');
-    if(!Object.prototype.hasOwnProperty.call(d,'result'))throw new Error('The server response was incomplete.');
-    return d.result;
-  });
+  if(!api)return Promise.reject(new Error('API endpoint is not configured (config.js).'));
+  return fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:fn,args}),cache:'no-store'}).then(async r=>{
+    const raw=await r.text();let d;try{d=JSON.parse(raw)}catch(e){throw new Error('Server returned an unexpected reply. Please try again.')}
+    if(d.error)throw new Error(d.error);if(!r.ok)throw new Error('Request failed ('+r.status+')');return d.result});
 }
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
-function isoToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function nice(iso,opt){return new Date(iso+'T00:00:00').toLocaleDateString('en-IN',opt)}
-
-/* ---------- duty code look & feel ---------- */
-const CODE={
-  M:{e:'☀️',n:'Morning',t:'7 AM – 3 PM',bg:'#fbbf24',fg:'#5b3a00'},
-  E:{e:'🌆',n:'Evening',t:'3 PM – 11 PM',bg:'#fb923c',fg:'#fff'},
-  N:{e:'🌙',n:'Night',t:'11 PM – 7 AM',bg:'#312e81',fg:'#fff'},
-  GEN:{e:'🏢',n:'General',t:'8 AM – 5 PM',bg:'#14b8a6',fg:'#fff'},
-  D12:{e:'🌞',n:'12-hour Day',t:'7 AM – 7 PM',bg:'#f59e0b',fg:'#fff'},
-  N12:{e:'🌃',n:'12-hour Night',t:'7 PM – 7 AM',bg:'#4338ca',fg:'#fff'},
-  WO:{e:'😴',n:'Weekly OFF',t:'Day off',bg:'#bbf7d0',fg:'#166534'},
-  CO:{e:'🔁',n:'Comp OFF',t:'Day off',bg:'#a7f3d0',fg:'#065f46'},
-  PNO:{e:'🛌',n:'Post-night rest',t:'Recovery day',bg:'#bae6fd',fg:'#075985'},
-  CL:{e:'🌴',n:'Casual Leave',t:'On leave',bg:'#f9a8d4',fg:'#831843'},
-  AL:{e:'✈️',n:'Annual Leave',t:'On leave',bg:'#ec4899',fg:'#fff'},
-  SL:{e:'🤒',n:'Sick Leave',t:'On leave',bg:'#ef4444',fg:'#fff'},
-  OL:{e:'📋',n:'Official Leave',t:'CLST / Vellore / Lalitpur',bg:'#a855f7',fg:'#fff'},
-  LOP:{e:'⛔',n:'Loss of Pay',t:'Leave without pay',bg:'#78716c',fg:'#fff'}
-};
-const WORK=['M','E','N','GEN','D12','N12'],OFF=['WO','CO','PNO'],LEAVE=['CL','AL','SL','OL','LOP'];
-const info=c=>CODE[c]||{e:'•',n:c||'Not assigned',t:'',bg:'#e2e8f0',fg:'#64748b'};
-const sty=c=>{const i=info(c);return `background:${i.bg};color:${i.fg}`};
-const DEPT_COL={surgical:'#0ea5e9',medical:'#10b981',isolation:'#f59e0b',icu:'#ef4444',ot:'#8b5cf6',prn:'#14b8a6'};
-function deptColor(a){const k=String(a).toLowerCase();for(const x in DEPT_COL)if(k.includes(x))return DEPT_COL[x];return '#0f766e'}
-function counts(ds){const c={};ds.forEach(d=>{if(d.code)c[d.code]=(c[d.code]||0)+1});return c}
-
-/* ---------- state ---------- */
-const S={boot:null,months:[],monthKey:'',cache:{},data:null,err:'',loading:false,
-  tab:'duty',me:LS.get('cch_me'),dept:LS.get('cch_dept')||'ALL',day:'',calView:'cal',
-  token:null,admin:false,dispTab:null,msg:null};
-
-/* ---------- loading ---------- */
-async function init(){
+/* ---------- loading & months ---------- */
+async function load(key,quiet){
+  if(!quiet){$('v-me').innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk" style="height:260px"></div>'}
   try{
-    S.boot=await call('getBootstrap');
-    S.months=S.boot.months||[];
-    S.monthKey=S.boot.activeMonth||(S.months.length?S.months[S.months.length-1].key:'');
-    await loadMonth(false);
-  }catch(e){S.err=e.message;render()}
+    const [d,b]=await Promise.all([call('getPublicRoster',key||''),S.boot?Promise.resolve(S.boot):call('getBootstrap').catch(()=>null)]);
+    S.data=d;S.boot=b;S.loadedAt=Date.now();
+    S.months=(d.months&&d.months.length?d.months:(b&&b.months)||S.months)||[];
+    if(!S.dept||(S.dept!=='ALL'&&!d.areas.includes(S.dept))){const m=d.nurses.find(n=>n.name===S.me);S.dept=m?m.area:'ALL'}
+    const t=todayISO();S.day=d.month.days.some(x=>x.iso===t)?t:d.month.days[0].iso;
+    renderAll();return true;
+  }catch(e){
+    if(key&&S.data){toast(e.message);return false}
+    $('v-me').innerHTML='<div class="card"><h2>Could not load the roster</h2><div class="notice err">'+esc(e.message)+'</div><button class="btn" onclick="load()">Try again</button></div>';return false}
 }
-async function loadMonth(force){
-  const key=S.monthKey;
-  if(!force&&S.cache[key]){S.data=S.cache[key];S.err='';S.loading=false;return render()}
-  S.data=null;S.err='';S.loading=true;render();
-  try{
-    const d=await call('getPublicRoster',key);
-    S.cache[key]=d;if(d.months&&d.months.length)S.months=d.months;
-    if(S.monthKey===key)S.data=d;
-  }catch(e){if(S.monthKey===key)S.err=e.message}
-  if(S.monthKey===key)S.loading=false;
-  render();
+function reload(){const b=$('rf');b.classList.add('spin');const k=S.data?S.data.month.key:'';(S.token?loadAdmin(k):load(k)).finally(()=>b.classList.remove('spin'))}
+function monthIdx(){return S.data?S.months.findIndex(m=>m.key===S.data.month.key):-1}
+function shiftMonth(d){
+  if(!S.data)return;
+  let key=null;const i=monthIdx();
+  if(i>=0){const j=i+d;if(j>=0&&j<S.months.length)key=S.months[j].key}
+  else{const m=S.data.month,dt=new Date(m.year,m.month+d,1);key=dt.getFullYear()+'-'+pad(dt.getMonth()+1)}
+  if(!key){toast(d<0?'That is the earliest month stored.':'No later month is stored yet.');return}
+  gotoMonth(key);
 }
-function setMonth(k){if(!k||k===S.monthKey)return;S.monthKey=k;S.day='';loadMonth(false)}
-function stepMonth(d){const i=S.months.findIndex(m=>m.key===S.monthKey);if(i<0)return;const j=Math.min(S.months.length-1,Math.max(0,i+d));setMonth(S.months[j].key)}
-
-/* ---------- chrome ---------- */
-function renderChrome(){
-  $('nsBadge').classList.toggle('hidden',!S.admin);$('logoutBtn').classList.toggle('hidden',!S.admin);
-  $('hTitle').textContent=S.admin?'NS Dashboard':'CCH Nursing Roster';
-  $('hSub').textContent=S.admin?'Roster control · Chinchpada Christian Hospital':'Chinchpada Christian Hospital';
-  const showMonth=['duty','dept','overview','roster'].includes(S.tab);
-  $('monthBar').classList.toggle('hidden',!showMonth);
-  const sel=$('monthSel');
-  sel.innerHTML=S.months.map(m=>`<option value="${esc(m.key)}">${esc(m.label)}</option>`).join('');
-  sel.value=S.monthKey;
-  const i=S.months.findIndex(m=>m.key===S.monthKey),cur=S.months[i];
-  document.querySelector('[data-act=prev]').disabled=i<=0;document.querySelector('[data-act=next]').disabled=i<0||i>=S.months.length-1;
-  const t=$('mtag');
-  if(cur){t.textContent={live:'● Current roster',archive:'🗂 Archive',base:'📝 Planned'}[cur.kind]||'';t.className='mtag '+cur.kind}else t.classList.add('hidden');
-  const tabs=S.admin?[['overview','📊','Overview'],['roster','✏️','Roster'],['disputes','📩','Disputes'],['more','⚙️','More']]
-                    :[['duty','👤','My Duty'],['dept','🏥','Department'],['more','⚙️','More']];
-  $('nav').innerHTML=tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}"><i>${t[1]}</i>${t[2]}</button>`).join('');
+function gotoMonth(key){closeSheet();if(S.token)loadAdmin(key);else load(key)}
+function openMonths(){
+  if(!S.months.length)return;
+  const cur=S.data&&S.data.month.key,E={live:['🟢','Current roster'],archive:['🗂️','Archive'],base:['📝','Planned schedule']};
+  openSheet('<h2>📅 Choose a month</h2>'+S.months.slice().reverse().map(m=>`<button class="mrow ${m.kind} ${m.key===cur?'on':''}" onclick="gotoMonth('${esc(m.key)}')"><i>${E[m.kind][0]}</i><span>${esc(m.label)}<small>${E[m.kind][1]}</small></span></button>`).join(''));
 }
-function render(){
-  renderChrome();
-  const m=$('main');
-  const needs=['duty','dept','overview','roster'].includes(S.tab);
-  if(needs){
-    if(S.err){m.innerHTML=`<div class="card"><div class="empty"><b>😕</b>${esc(S.err)}</div><button class="btn" data-act="refresh">Try again</button></div>`;return}
-    if(!S.data){m.innerHTML=`<div class="empty"><b>⏳</b>Loading roster…</div>`;return}
-  }
-  const v={duty:viewDuty,dept:()=>viewDept(false),overview:viewOverview,roster:()=>viewDept(true),more:viewMore,disputes:viewDisputes}[S.tab];
-  m.innerHTML=v();
-  if(S.tab==='disputes'&&S.dispRows===undefined)loadDisputes();
+function monthTag(){const m=S.data&&S.months.find(x=>x.key===S.data.month.key);return m?m.kind:(S.data&&S.data.month.kind)||''}
+function setTag(id){const k=monthTag(),el=$(id),L={live:'● CURRENT ROSTER',archive:'🗂 ARCHIVE',base:'📝 PLANNED'};if(!k||!L[k]){el.classList.add('hidden');return}el.textContent=L[k];el.className='mtag '+k}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.data&&Date.now()-S.loadedAt>120000&&!S.token)load(S.data.month.key,true)});
+/* ---------- navigation ---------- */
+function go(v){S.view=v;['me','dept','more'].forEach(x=>{$('v-'+x).classList.toggle('hidden',x!==v)});document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);renderAll()}
+function renderAll(){if(!S.data)return;$('monthLbl').textContent=S.data.month.label;$('admMonth').textContent=S.data.month.label;setTag('monthTag');setTag('admTag');if(S.view==='me')renderMe();else if(S.view==='dept')renderDept();else renderMore()}
+const me=()=>S.data.nurses.find(n=>n.name===S.me);
+const counts=n=>{const c={work:0,night:0,off:0,leave:0};n.duties.forEach(d=>{const g=info(d.code).g;if(WORKG.includes(g))c.work++;if(g==='night')c.night++;if(g==='off')c.off++;if(g==='leave'||g==='official')c.leave++});return c};
+const initials=s=>s.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const hue=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return h};
+/* ---------- MY DUTY ---------- */
+function renderMe(){
+  const n=S.me&&me();
+  if(!n){renderPicker();return}
+  const t=todayISO(),days=S.data.month.days,first=days[0].iso,last=days[days.length-1].iso,inMonth=t>=first&&t<=last;
+  const today=n.duties.find(d=>d.iso===t),c=counts(n);
+  const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  let hero;
+  if(today&&today.code){const i=info(today.code);hero=`<div class="hero ${kc(today.code)}"><div class="big">${i.i}</div><div><div class="t1">Today · ${fmt(t)}</div><div class="t2">${esc(i.n)}</div><div class="t3">${esc(i.t)}</div></div></div>`}
+  else if(today){hero=`<div class="hero k-none"><div class="big">🗓️</div><div><div class="t1">Today · ${fmt(t)}</div><div class="t2">Not assigned yet</div></div></div>`}
+  else{const kind=monthTag(),sub={archive:'Archived roster',base:'Planned schedule',live:'Showing this month'}[kind]||'Roster';
+    hero=`<div class="hero" style="background:linear-gradient(135deg,#0f766e,#1d4ed8 70%,#7c3aed);color:#fff"><div class="big">${kind==='archive'?'🗂️':'🗓️'}</div><div><div class="t1">${esc(n.name.split(' ')[0])}</div><div class="t2">${esc(S.data.month.label)}</div><div class="t3">${sub} · ${c.work} duties</div></div></div>`}
+  const ref=inMonth?t:(t>last?'':t),up=n.duties.filter(d=>d.iso>ref);
+  const nw=up.find(d=>isWork(d.code)),no=up.find(d=>info(d.code).g==='off');
+  const nx=(label,d)=>{if(!d)return `<div class="nx k-none"><span class="lb">${label}</span><div class="nr"><span class="ni">🔎</span><div><b>None left</b><small>this month</small></div></div></div>`;
+    const i=info(d.code);return `<div class="nx ${kc(d.code)}"><span class="lb">${label}</span><div class="nr"><span class="ni">${i.i}</span><div><b>${esc(i.n)}</b><small>${inMonth?rel(d.iso,t)+' · ':''}${fmt(d.iso)}</small></div></div></div>`};
+  const lab=inMonth?['Next duty','Next day off']:['First duty','First day off'];
+  const stats=`<div class="stats"><div class="stat k-M"><i>💼</i><b>${c.work}</b><span>Duties</span></div><div class="stat k-N"><i>🌙</i><b>${c.night}</b><span>Nights</span></div><div class="stat k-WO"><i>🌿</i><b>${c.off}</b><span>Days off</span></div><div class="stat k-CL"><i>🏖️</i><b>${c.leave}</b><span>Leave</span></div></div>`;
+  $('v-me').innerHTML=`<div class="card hello"><div class="av" style="background:hsl(${hue(n.name)} 60% 45%)">${initials(n.name)}</div><div style="flex:1"><div class="muted">${greet} 👋</div><b>${esc(n.name)}</b><div class="muted">${esc(dept(n.area)[0])} ${esc(n.area)}</div></div><button class="btn s gr" onclick="changeMe()">Change</button></div>
+  ${hero}<div class="next">${nx(lab[0],nw)}${nx(lab[1],no)}</div>${inMonth?teamStrip(n,t):''}${stats}
+  <div class="seg"><button class="${S.mode==='cal'?'on':''}" onclick="setMode('cal')">📅 Calendar</button><button class="${S.mode==='list'?'on':''}" onclick="setMode('list')">☰ List</button></div>
+  <div class="card">${S.mode==='cal'?calHTML(n,true):listHTML(n)}</div>
+  <div class="card"><h2>What the colours mean</h2>${legendHTML()}</div>`;
 }
-
-/* ---------- My Duty ---------- */
-function summaryChips(ds){
-  const c=counts(ds),sum=a=>a.reduce((s,k)=>s+(c[k]||0),0);
-  const items=[['M','☀️ Morning',c.M],['E','🌆 Evening',c.E],['N','🌙 Night',c.N],['GEN','🏢 General',c.GEN],['WO','😴 Off',sum(OFF)],['AL','🌴 Leave',sum(LEAVE)]].filter(x=>x[2]);
-  return `<div class="chips">${items.map(x=>`<div class="sc" style="${sty(x[0])}"><b>${x[2]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+function teamStrip(n,iso){
+  const g=dayGroups(S.data.nurses.filter(x=>x.area===n.area),iso),E=[['morning','☀️'],['evening','🌇'],['night','🌙'],['general','🏢'],['off','🌿'],['leave','🏖️'],['official','📋']];
+  return `<button class="teamstrip" onclick="openDay('${iso}')"><span>👥 ${esc(n.area)} today</span>${E.filter(([k])=>g[k].length).map(([k,e])=>`<b>${e} ${g[k].length}</b>`).join('')}</button>`;
 }
-function calendarHTML(ds){
-  const first=new Date(ds[0].iso+'T00:00:00'),off=(first.getDay()+6)%7,today=isoToday();
-  let h='<div class="cal">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<div class="dow ${i==6?'su':''}">${d}</div>`).join('')+'<div></div>'.repeat(off);
-  ds.forEach(d=>{const su=d.weekday==='Sun';h+=`<div class="cell ${d.iso===today?'today':''} ${su?'su':''} ${d.code?'':'blank'}"><span class="dn">${d.day}</span><span class="bd" style="${d.code?sty(d.code):''}">${esc(d.code||'—')}</span></div>`});
+function setMode(m){S.mode=m;ls('cch_mode',m);renderMe()}
+function changeMe(){S.me='';ls('cch_me',null);renderMe()}
+function calHTML(n,clickable){
+  const ds=n.duties,t=todayISO(),off=(new Date(ds[0].iso+'T00:00:00').getDay()+6)%7;
+  let h='<div class="cal">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<div class="dow ${i===6?'s':''}">${d}</div>`).join('')+'<div></div>'.repeat(off);
+  ds.forEach(d=>{const i=info(d.code),sun=new Date(d.iso+'T00:00:00').getDay()===0;
+    h+=`<div class="cd ${kc(d.code)} ${d.iso===t?'today':''} ${sun?'sun':''}" ${clickable?`onclick="openDay('${d.iso}')"`:''}><span class="n">${d.day}</span><span class="i">${d.code?i.i:''}</span><span class="c">${esc(d.code||'–')}</span></div>`});
   return h+'</div>';
 }
-function listHTML(ds){
-  const today=isoToday();
-  return ds.map(d=>{const i=info(d.code),su=d.weekday==='Sun';return `<div class="lrow ${d.iso===today?'today':''}"><div class="ld ${su?'su':''}"><b>${d.day}</b><span>${d.weekday}</span></div><div class="lb" style="${sty(d.code)}"><span>${i.e} ${esc(d.code?i.n:'Not assigned')}</span><small>${esc(i.t)}</small></div></div>`}).join('');
+function listHTML(n){
+  const t=todayISO();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Day by day</h2><button class="chip ${S.dutyOnly?'on':''}" onclick="S.dutyOnly=!S.dutyOnly;renderMe()">Duty days only</button></div>`;
+  let wk='';
+  n.duties.forEach(d=>{const i=info(d.code),w=isWork(d.code);if(S.dutyOnly&&!w)return;
+    const dt=new Date(d.iso+'T00:00:00'),mon=new Date(dt);mon.setDate(dt.getDate()-((dt.getDay()+6)%7));const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+    const label=mon.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' – '+sun.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+    if(label!==wk){wk=label;h+=`<div class="week">Week of ${label}</div>`}
+    h+=`<div class="row ${d.iso===t?'today':''} ${w?'':'dim'}" onclick="openDay('${d.iso}')"><div class="d"><b>${d.day}</b><span>${d.weekday.toUpperCase()}</span></div><div class="m"><b>${i.i} ${esc(i.n)}</b><div class="muted">${esc(i.t)}${d.iso===t?' · Today':''}</div></div><span class="pill ${kc(d.code)}">${esc(d.code||'–')}</span></div>`});
+  return h;
 }
-function viewDuty(){
-  const nurses=S.data.nurses,groups={};
-  nurses.forEach(n=>(groups[n.area]=groups[n.area]||[]).push(n));
-  const picker=`<div class="card"><label class="lbl">👤 Who are you?</label><select data-change="me"><option value="">Select your name…</option>${Object.keys(groups).sort().map(a=>`<optgroup label="${esc(a)}">${groups[a].map(n=>`<option value="${esc(n.name)}" ${n.name===S.me?'selected':''}>${esc(n.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
-  const me=nurses.find(n=>n.name===S.me);
-  if(!me)return picker+`<div class="empty"><b>👆</b>Choose your name to see your duty.<br>Your choice is remembered on this phone.</div>`;
-  const ds=me.duties,today=isoToday(),ti=ds.findIndex(d=>d.iso===today);
-  let hero;
-  if(ti>=0){
-    const c=ds[ti].code,i=info(c);
-    let nx='';
-    for(let k=ti+1;k<ds.length;k++){if(WORK.includes(ds[k].code)){nx=`Next duty: ${info(ds[k].code).e} ${info(ds[k].code).n} · ${nice(ds[k].iso,{weekday:'short',day:'numeric',month:'short'})}`;break}}
-    if(!nx&&ti+1<ds.length)nx=`Tomorrow: ${info(ds[ti+1].code).e} ${info(ds[ti+1].code).n}`;
-    hero=`<div class="hero" style="${sty(c)}"><small>Today · ${esc(nice(today,{weekday:'long',day:'numeric',month:'long'}))}</small><div class="big"><i>${i.e}</i>${esc(c?i.n:'Not assigned yet')}</div><div class="tm">${esc(i.t)}</div>${nx?`<div class="nx">${esc(nx)}</div>`:''}</div>`;
+const legendHTML=()=>'<div class="legend">'+Object.keys(INFO).filter(k=>k).map(k=>`<span class="pill ${kc(k)}">${INFO[k].i} ${k} · ${INFO[k].n}</span>`).join('')+'</div>';
+function renderPicker(){
+  $('v-me').innerHTML=`<div class="card"><h2>👋 Who are you?</h2><div class="muted">Find your name once — this phone will remember it.</div><input id="q" placeholder="Search your name…" style="margin-top:12px" oninput="S.q=this.value;pickList()" value="${esc(S.q)}"><div id="pickList" style="margin-top:12px"></div></div>`;
+  pickList();
+}
+function pickList(){
+  const q=S.q.trim().toLowerCase();let h='';
+  S.data.areas.forEach(a=>{const l=S.data.nurses.filter(n=>n.area===a&&n.name.toLowerCase().includes(q));if(!l.length)return;
+    h+=`<div class="week">${dept(a)[0]} ${esc(a)}</div>`+l.map(n=>`<button class="pick" onclick="chooseMe(${S.data.nurses.indexOf(n)})"><span class="av" style="background:hsl(${hue(n.name)} 60% 45%)">${initials(n.name)}</span><span>${esc(n.name)}<small>${esc(n.area)}</small></span></button>`).join('')});
+  $('pickList').innerHTML=h||'<div class="muted">No match found.</div>';
+}
+function chooseMe(i){const n=S.data.nurses[i];S.me=n.name;S.dept=n.area;ls('cch_me',n.name);ls('cch_dept',n.area);renderMe()}
+/* ---------- DEPARTMENT ---------- */
+const deptList=()=>S.data.nurses.filter(n=>S.dept==='ALL'||n.area===S.dept);
+function dayGroups(list,iso){const g={};GROUPS.forEach(x=>g[x[0]]=[]);list.forEach(n=>{const d=n.duties.find(x=>x.iso===iso),c=d?d.code:'';(g[info(c).g]||g.other).push({n,c})});return g}
+function groupsHTML(list,iso,clickable){
+  const g=dayGroups(list,iso);
+  return GROUPS.map(([k,title,time,bg,fg])=>{const a=g[k];if(!a.length&&HIDE_EMPTY.includes(k))return '';
+    return `<div class="grp" style="background:${bg}"><div class="h" style="color:${fg}"><span>${title}${time?' <small style="font-weight:600;opacity:.75">· '+time+'</small>':''}</span><span class="ct">${a.length}</span></div><div class="b">${a.length?a.map(x=>`<button class="pchip ${x.n.name===S.me?'me':''}" ${clickable?`onclick="openNurse(${S.data.nurses.indexOf(x.n)})"`:''}>${esc(x.n.name.split(' ').slice(0,2).join(' '))}<i>${esc(x.c)}</i></button>`).join(''):'<span class="muted">Nobody</span>'}</div></div>`}).join('');
+}
+function tilesHTML(list,iso){
+  const g=dayGroups(list,iso);
+  return '<div class="tiles">'+GROUPS.filter(([k])=>g[k].length&&k!=='none'&&k!=='other').map(([k,title,time,bg,fg])=>`<div class="tile" style="background:${bg};color:${fg}"><b>${g[k].length}</b><span>${title}</span></div>`).join('')+'</div>';
+}
+function renderDept(){
+  const t=todayISO(),days=S.data.month.days,list=deptList();
+  $('v-dept').innerHTML=`<div class="card"><div class="chips">${['ALL',...S.data.areas].map(a=>{const d=a==='ALL'?['🏥','#0f766e']:dept(a);return `<button class="chip" ${S.dept===a?`style="background:${d[1]};color:#fff;box-shadow:0 4px 12px ${d[1]}66"`:''} data-d="${esc(a)}" onclick="setDept(this.dataset.d)">${d[0]} ${a==='ALL'?'All departments':esc(a)}</button>`}).join('')}</div>
+  <h2>Who is on duty · ${fmt(S.day,{weekday:'long',day:'numeric',month:'long'})}</h2>
+  <div class="strip">${days.map(d=>`<button class="dbtn ${d.iso===S.day?'on':''} ${d.iso===t?'t':''}" onclick="S.day='${d.iso}';renderDept()">${d.weekday.slice(0,3).toUpperCase()}<b>${d.day}</b></button>`).join('')}</div>
+  ${tilesHTML(list,S.day)}${groupsHTML(list,S.day,true)}</div>
+  <div class="card"><h2>Whole month · ${S.dept==='ALL'?'All departments':esc(S.dept)}</h2><div class="muted" style="margin-bottom:8px">Scroll sideways. Tap a name to open that nurse's roster.</div>${gridHTML(list,false)}<div style="margin-top:12px">${legendHTML()}</div></div>`;
+  const el=document.querySelector('#v-dept .dbtn.on');if(el&&el.scrollIntoView)el.scrollIntoView({inline:'center',block:'nearest'});
+}
+function setDept(a){S.dept=a;ls('cch_dept',a);renderDept()}
+function gridHTML(list,admin){
+  const t=todayISO(),days=S.data.month.days;
+  let h='<div class="gridwrap"><table class="g"><tr><th></th>'+days.map(d=>`<th class="${d.iso===t?'t':''} ${d.weekday==='Sun'?'s':''}">${d.weekday[0]}<b>${d.day}</b></th>`).join('')+'</tr>';
+  list.forEach(n=>{const idx=S.data.nurses.indexOf(n);h+=`<tr class="${n.name===S.me?'me':''}"><td class="nm" ${admin?'':`onclick="openNurse(${idx})"`}>${esc(n.name.split(' ').slice(0,2).join(' '))}</td>`+n.duties.map(d=>`<td class="c ${kc(d.code)} ${admin?'ed':''}" ${admin?`data-n="${esc(n.name)}" data-d="${d.iso}" onclick="pickCell(this)"`:''}>${esc(d.code||'')}</td>`).join('')+'</tr>'});
+  return h+'</table></div>';
+}
+/* ---------- sheets ---------- */
+function openSheet(html){$('sheetHost').innerHTML=`<div class="sheetbg" onclick="if(event.target===this)closeSheet()"><div class="sheet"><div class="grab"></div>${html}<button class="btn gr" onclick="closeSheet()">Close</button></div></div>`}
+function closeSheet(){$('sheetHost').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function openNurse(i){const n=S.data.nurses[i],c=counts(n);openSheet(`<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div class="av" style="background:hsl(${hue(n.name)} 60% 45%)">${initials(n.name)}</div><div><b>${esc(n.name)}</b><div class="muted">${esc(n.area)} · ${c.work} duties · ${c.night} nights · ${c.off} off</div></div></div>${calHTML(n,false)}`)}
+function openDay(iso){
+  const n=S.me?me():null,mine=n?n.duties.find(d=>d.iso===iso):null;
+  const head=mine?`<div class="hero ${kc(mine.code)}" style="margin-bottom:12px"><div class="big">${info(mine.code).i}</div><div><div class="t1">${fmt(iso,{weekday:'long',day:'numeric',month:'long'})}</div><div class="t2">${esc(info(mine.code).n)}</div><div class="t3">${esc(info(mine.code).t)}</div></div></div>`:`<h2>${fmt(iso,{weekday:'long',day:'numeric',month:'long'})}</h2>`;
+  const list=n?S.data.nurses.filter(x=>x.area===n.area):S.data.nurses;
+  openSheet(head+`<h2>${n?'Your department that day':'Everyone'}</h2>`+groupsHTML(list,iso,false));
+}
+/* ---------- MORE ---------- */
+function renderMore(){
+  $('v-more').innerHTML=`<div class="card"><h2>📩 Something wrong with your duty?</h2><div class="muted">Send a note to the Nursing Superintendent.</div>
+  <label>Your name</label><select id="dN"><option value="">Select your name</option>${S.data.nurses.map(n=>`<option ${n.name===S.me?'selected':''} value="${esc(n.name)}">${esc(n.name)} · ${esc(n.area)}</option>`).join('')}</select>
+  <label>Date affected</label><input id="dD" type="date" value="${todayISO()}">
+  <label>Type of concern</label><select id="dT"><option value="">Select…</option><option>Duty allocation</option><option>Weekly off</option><option>Night duty / recovery</option><option>Leave not reflected</option><option>Shift change request</option><option>Other</option></select>
+  <label>Explain</label><textarea id="dX" rows="3" maxlength="1200" placeholder="Tell us what needs checking…"></textarea>
+  <button class="btn" onclick="sendDispute()">Send to NS</button><div id="dMsg" class="notice hidden"></div></div>
+  <div class="card"><h2>🎨 Colour guide</h2>${legendHTML()}</div>
+  <div class="card"><h2>🔐 Nursing Superintendent</h2><div class="muted">Roster editing and dispute review.</div><label>6-digit PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="PIN"><button class="btn gr" onclick="adminLogin()">NS login</button><div id="pMsg" class="notice err hidden"></div></div>
+  <div class="card"><h2>📲 Add to home screen</h2><div class="muted">Open this page in Chrome / Safari → menu → “Add to Home screen” to use it like an app.</div></div>`;
+}
+function showMsg(id,m,err){const e=$(id);e.textContent=m;e.classList.remove('hidden');e.classList.toggle('err',!!err);e.classList.toggle('ok',!err)}
+async function sendDispute(){try{const r=await call('submitDispute',$('dN').value,$('dD').value,$('dT').value,$('dX').value);showMsg('dMsg',r.message||'Sent.');$('dX').value=''}catch(e){showMsg('dMsg',e.message,true)}}
+/* ---------- ADMIN ---------- */
+async function adminLogin(){
+  try{const r=await call('login',S.boot?S.boot.adminLogin:'Nursing Superintendent (NS)',$('pin').value);if(r.user.role!=='ADMIN')throw new Error('This login is for the NS only.');
+    S.token=r.token;$('app').classList.add('hidden');$('adm').classList.remove('hidden');S.at='ov';window.scrollTo(0,0);await loadAdmin(S.data.month.key)}
+  catch(e){showMsg('pMsg',e.message,true)}
+}
+async function adminLogout(){try{await call('logout',S.token)}catch(e){}S.token=null;S.adm=null;$('adm').classList.add('hidden');$('app').classList.remove('hidden');load(S.data.month.key,true)}
+async function loadAdmin(key){
+  $('admBody').innerHTML='<div class="sk"></div><div class="sk"></div>';
+  try{S.adm=await call('getAdminData',S.token,key||S.data.month.key);S.data.nurses=S.adm.team.nurses;S.data.month=S.adm.team.month;
+    const t=todayISO();S.day=S.data.month.days.some(x=>x.iso===t)?t:S.data.month.days[0].iso;
+    renderAll();renderAdmin()}
+  catch(e){$('admBody').innerHTML='<div class="notice err">'+esc(e.message)+'</div>'}
+}
+function admTab(t){S.at=t;renderAdmin()}
+async function renderAdmin(){
+  $('admTabs').innerHTML=[['ov','📊 Overview'],['ed','✏️ Edit duty'],['hi','🧾 History'],['di','📩 Disputes']].map(([k,l])=>`<button class="chip ${S.at===k?'on':''}" onclick="admTab('${k}')">${l}</button>`).join('');
+  const all=S.adm.team.nurses,kind=S.adm.team.month.kind||monthTag();
+  if(S.at==='ov'){
+    const tot={};let blank=0;all.forEach(n=>n.duties.forEach(d=>{if(d.code)tot[d.code]=(tot[d.code]||0)+1;else blank++}));
+    const assigned=Object.values(tot).reduce((a,b)=>a+b,0),max=Math.max(1,...Object.values(tot));
+    const bars=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).map(c=>`<div class="bar"><span class="t">${info(c).i} ${esc(c)}</span><span class="b"><i class="${kc(c)}" style="width:${Math.round(tot[c]/max*100)}%"></i></span><span class="n">${tot[c]}</span></div>`).join('');
+    const foot=kind==='live'?`<div class="notice">Edits are written straight to the Roster sheet. Check coverage and rule flags in the workbook before publishing.</div><button class="btn" onclick="publishNow()">✓ Publish this roster</button>`
+      :`<div class="notice">${esc(S.data.month.label)} is ${kind==='archive'?'a closed archive month':'a planned base schedule'}. Corrections are saved to the Roster Archive sheet and logged in History.</div>`;
+    $('admBody').innerHTML=`<div class="card"><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat k-GEN"><i>👩‍⚕️</i><b>${all.length}</b><span>Nurses</span></div><div class="stat k-WO"><i>✅</i><b>${assigned}</b><span>Assigned</span></div><div class="stat k-E"><i>⬜</i><b>${blank}</b><span>Blank cells</span></div></div>${bars}${foot}</div>
+    <div class="card"><h2>Whole roster</h2>${gridHTML(all,false)}</div>`;
+  }else if(S.at==='ed'){
+    $('admBody').innerHTML=`<div class="card"><h2>Change a duty</h2><div class="muted" style="margin-bottom:8px">Tap any coloured cell, then pick the new duty. It saves instantly.</div>${gridHTML(all,true)}<div style="margin-top:12px">${legendHTML()}</div></div>`;
+  }else if(S.at==='hi'){
+    $('admBody').innerHTML='<div class="sk"></div>';
+    try{const r=await call('getAudit',S.token,100);$('admBody').innerHTML=`<div class="card"><h2>Recent changes</h2>${r.length?r.map(x=>`<div class="row"><div class="m"><b>${esc(x[3])} · ${esc(x[4])}</b><div class="muted">${esc(x[5]||'blank')} → ${esc(x[6]||'blank')} · ${esc(x[1])}</div></div><span class="muted" style="font-size:11px">${esc(x[0])}</span></div>`).join(''):'<div class="muted">No changes yet.</div>'}</div>`}catch(e){$('admBody').innerHTML='<div class="notice err">'+esc(e.message)+'</div>'}
   }else{
-    const w=ds.filter(d=>WORK.includes(d.code)).length;
-    hero=`<div class="hero" style="background:linear-gradient(135deg,#0f766e,#14b8a6)"><small>${esc(S.data.month.label)}</small><div class="big"><i>📅</i>${w} duties</div><div class="tm">${esc(me.name)} · ${esc(me.area)}</div></div>`;
+    $('admBody').innerHTML='<div class="sk"></div>';
+    try{const r=await call('getDisputes',S.token);S.disp=r;$('admBody').innerHTML=`<div class="card"><h2>Roster disputes</h2>${r.length?r.map((x,i)=>`<div class="card" style="background:#f8fafd;box-shadow:none"><b>${esc(x[1])}</b> · ${esc(x[2])}<div class="muted">${esc(x[3])} · ${esc(x[4])} · ${esc(x[0])}</div><p style="font-size:13px">${esc(x[5])}</p>
+      <select id="ds${i}">${['Open','Under Review','Resolved','Declined'].map(s=>`<option ${x[6]===s?'selected':''}>${s}</option>`).join('')}</select><input id="dr${i}" style="margin-top:6px" placeholder="Response (optional)" value="${esc(x[7]||'')}"><button class="btn s" style="margin-top:8px" onclick="saveDispute(${i},${r.length-i+1})">Save</button></div>`).join(''):'<div class="notice">No disputes.</div>'}</div>`}catch(e){$('admBody').innerHTML='<div class="notice err">'+esc(e.message)+'</div>'}
   }
-  return picker+hero+summaryChips(ds)+`<div class="card"><div class="seg"><button class="${S.calView==='cal'?'on':''}" data-act="cv" data-v="cal">📅 Calendar</button><button class="${S.calView==='list'?'on':''}" data-act="cv" data-v="list">☰ List</button></div>${S.calView==='cal'?calendarHTML(ds):listHTML(ds)}</div>`;
 }
-
-/* ---------- Department (also the NS roster editor) ---------- */
-function viewDept(edit){
-  const d=S.data,areas=d.areas||[];
-  if(S.dept!=='ALL'&&!areas.includes(S.dept))S.dept='ALL';
-  const list=d.nurses.filter(n=>S.dept==='ALL'||n.area===S.dept);
-  const days=d.month.days,today=isoToday();
-  if(!S.day||!days.some(x=>x.iso===S.day))S.day=days.some(x=>x.iso===today)?today:days[0].iso;
-  const di=days.findIndex(x=>x.iso===S.day);
-  const chips=`<div class="chips"><button class="dept ${S.dept==='ALL'?'on':''}" style="${S.dept==='ALL'?'background:#0f766e':''}" data-act="dept" data-v="ALL">🏥 All</button>${areas.map(a=>`<button class="dept ${S.dept===a?'on':''}" style="${S.dept===a?'background:'+deptColor(a):''}" data-act="dept" data-v="${esc(a)}">${esc(a)}</button>`).join('')}</div>`;
-  const strip=`<div class="days">${days.map(x=>`<button class="dchip ${x.iso===S.day?'on':''} ${x.iso===today?'today':''} ${x.weekday==='Sun'?'su':''}" data-act="day" data-v="${x.iso}"><i>${x.weekday}</i><b>${x.day}</b></button>`).join('')}</div>`;
-  // who is on duty on the selected day
-  const by={};list.forEach(n=>{const c=n.duties[di].code;(by[c]=by[c]||[]).push(n.name)});
-  const order=[...WORK,...OFF,...LEAVE,''];
-  const blocks=order.filter(c=>by[c]).map(c=>{const i=info(c);return `<div class="team"><h3 style="${sty(c)}"><span>${i.e} ${esc(c?i.n:'Not assigned')}</span><span>${by[c].length}</span></h3><div class="pills">${by[c].map(n=>`<span class="pill">${esc(n)}</span>`).join('')}</div></div>`}).join('');
-  const dayTitle=nice(S.day,{weekday:'long',day:'numeric',month:'long'});
-  // full month grid
-  let rows='',last='';
-  list.forEach(n=>{
-    if(S.dept==='ALL'&&n.area!==last){last=n.area;rows+=`<tr class="grp"><td colspan="${days.length+1}" style="border-left:6px solid ${deptColor(n.area)}">${esc(n.area)}</td></tr>`}
-    rows+=`<tr><td class="nm" ${edit?'':`data-act="open" data-v="${esc(n.name)}"`}>${esc(n.name)}</td>${n.duties.map((x,j)=>`<td class="${j===di?'sel':''}"><span class="mc ${edit?'edit':''}" style="${x.code?sty(x.code):''}" ${edit?`data-act="edit" data-n="${esc(n.name)}" data-i="${j}"`:''}>${esc(x.code||'·')}</span></td>`).join('')}</tr>`;
-  });
-  const head=`<tr><th class="nm">Nurse</th>${days.map((x,j)=>`<th class="${x.iso===today?'today':''} ${x.weekday==='Sun'?'su':''} ${j===di?'sel':''}"><b>${x.day}</b><i>${x.weekday[0]}</i></th>`).join('')}</tr>`;
-  return chips+`<div class="card"><h2>📍 ${esc(dayTitle)}</h2><div class="sub">${edit?'Tap a day, then tap any code in the roster below to change it.':'Pick a day to see who is on duty.'}</div>${strip}${blocks||'<div class="empty">No staff in this department.</div>'}</div>`
-    +`<div class="card" style="padding:12px 10px"><h2 style="padding:0 6px">🗓 ${esc(d.month.label)} roster</h2><div class="sub" style="padding:0 6px">${edit?'Tap a code to edit it. ':'Tap a name to open that nurse’s duty calendar. '}Swipe sideways to see all days.</div><div class="mwrap"><table class="mx"><thead>${head}</thead><tbody>${rows}</tbody></table></div></div>`;
+function pickCell(el){
+  const name=el.dataset.n,iso=el.dataset.d,n=S.adm.team.nurses.find(x=>x.name===name),d=n&&n.duties.find(x=>x.iso===iso);if(!d)return;
+  S.edit={name,iso};
+  const codes=(S.boot&&S.boot.codes||Object.keys(INFO).filter(k=>k).map(c=>({code:c}))).map(c=>c.code);
+  openSheet(`<h2>${esc(name)}</h2><div class="muted" style="margin-bottom:12px">${fmt(iso,{weekday:'long',day:'numeric',month:'long'})} · now <b>${esc(d.code||'blank')}</b></div><div class="cp">${codes.map(c=>`<button class="${kc(c)} ${c===d.code?'cur':''}" data-c="${esc(c)}" onclick="applyCode(this.dataset.c)"><i>${info(c).i}</i>${esc(c)}<small>${esc(info(c).n)}</small></button>`).join('')}<button class="k-none" data-c="" onclick="applyCode('')"><i>🧹</i>Clear<small>blank</small></button></div>`);
 }
-
-/* ---------- NS overview ---------- */
-function viewOverview(){
-  const d=S.data,all=d.nurses;let assigned=0,blank=0;const tot={};
-  all.forEach(n=>n.duties.forEach(x=>{if(x.code){assigned++;tot[x.code]=(tot[x.code]||0)+1}else blank++}));
-  const max=Math.max(1,...Object.values(tot));
-  const kind=d.month.kind;
-  const bars=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).map(c=>`<div class="bar"><span class="t">${info(c).e} ${esc(c)}</span><span class="b"><i style="width:${Math.round(tot[c]/max*100)}%;background:${info(c).bg}"></i></span><span class="n">${tot[c]}</span></div>`).join('');
-  const note=kind==='live'
-    ?`<div class="note">Changes are saved straight to the Roster sheet. Check coverage in the workbook, then publish.</div><button class="btn" data-act="publish">✓ Publish ${esc(d.month.label)} roster</button>`
-    :`<div class="note">${esc(d.month.label)} is ${kind==='archive'?'a closed archive month':'a planned base schedule'}. Corrections you make are saved to the Roster Archive sheet and logged in History.</div>`;
-  return `<div class="stat"><div style="background:linear-gradient(135deg,#0ea5e9,#2563eb)"><b>${all.length}</b><span>Staff</span></div><div style="background:linear-gradient(135deg,#10b981,#059669)"><b>${assigned}</b><span>Duties set</span></div><div style="background:linear-gradient(135deg,#f97316,#ef4444)"><b>${blank}</b><span>Not set</span></div></div>`
-    +`<div class="card"><h2>${esc(d.month.label)}</h2><div class="sub">Duty mix across all departments</div>${bars||'<div class="empty">No duties entered.</div>'}${note}<button class="btn alt" data-act="tab" data-v="roster">✏️ Open roster editor</button></div>`;
+async function applyCode(code){
+  if(!S.edit)return;const {name,iso}=S.edit;
+  try{const r=await call('saveDuty',S.token,name,iso,code);
+    const n=S.adm.team.nurses.find(x=>x.name===name),d=n.duties.find(x=>x.iso===iso);d.code=code;
+    closeSheet();renderAdmin();toast('Saved: '+(r.oldCode||'blank')+' → '+(r.newCode||'blank'))}
+  catch(e){toast(e.message)}
 }
-
-/* ---------- More (public + admin) ---------- */
-function legendCard(){
-  const codes=(S.boot&&S.boot.codes||[]).map(c=>c.code);
-  return `<div class="card"><h2>🎨 Colour guide</h2><div class="sub">What each code means</div>${codes.map(c=>{const i=info(c);return `<div class="lg"><span class="bd" style="${sty(c)}">${esc(c)}</span><div><b>${i.e} ${esc(i.n)}</b><small>${esc(i.t)}</small></div></div>`}).join('')}</div>`;
-}
-function viewMore(){
-  if(S.admin){
-    return `<div class="card"><h2>🧾 Change history</h2><div class="sub">Latest roster edits by NS</div><div id="hist" class="empty" style="padding:10px">Tap to load.</div><button class="btn alt sm" data-act="history">Load history</button></div>`
-      +legendCard()+`<button class="btn red" data-act="logout">Log out of NS</button>`;
-  }
-  const nurses=(S.boot&&S.boot.nurses)||[];
-  const m=S.msg;
-  return `<div class="card"><h2>📩 Raise a roster concern</h2><div class="sub">Your message goes to the Nursing Superintendent.</div>
-    <label class="lbl">Your name</label><select id="dNurse"><option value="">Select your name</option>${nurses.map(n=>`<option value="${esc(n.name)}" ${n.name===S.me?'selected':''}>${esc(n.name)} · ${esc(n.area)}</option>`).join('')}</select>
-    <label class="lbl">Date affected</label><input id="dDate" type="date" value="${isoToday()}">
-    <label class="lbl">Type of concern</label><select id="dType"><option value="">Select…</option><option>Duty allocation</option><option>Weekly off</option><option>Night duty / recovery</option><option>Leave not reflected</option><option>Shift change request</option><option>Other</option></select>
-    <label class="lbl">Details</label><textarea id="dText" rows="3" maxlength="1200" placeholder="Tell us what needs fixing…"></textarea>
-    <button class="btn" data-act="sendDispute">Send to NS</button>${m?`<div class="note ${m.err?'err':'ok'}">${esc(m.text)}</div>`:''}</div>`
-    +legendCard()
-    +`<div class="card"><h2>🔐 NS login</h2><div class="sub">For the Nursing Superintendent only.</div><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" autocomplete="current-password"><button class="btn" data-act="login">Sign in →</button>${S.loginErr?`<div class="note err">${esc(S.loginErr)}</div>`:''}</div>`;
-}
-
-/* ---------- Disputes (NS) ---------- */
-async function loadDisputes(){
-  try{S.dispRows=await call('getDisputes',S.token)}catch(e){S.dispRows=[];toast(e.message)}
-  if(S.tab==='disputes')$('main').innerHTML=viewDisputes();
-}
-function viewDisputes(){
-  const rows=S.dispRows;
-  if(rows===undefined)return `<div class="empty"><b>⏳</b>Loading…</div>`;
-  if(!rows.length)return `<div class="card"><div class="empty"><b>🎉</b>No roster concerns submitted.</div></div>`;
-  return rows.map((r,i)=>`<div class="dcard"><div class="h"><span>${esc(r[1])} · ${esc(r[2])}</span><span class="st ${esc(String(r[6]||'Open').split(' ')[0])}">${esc(r[6]||'Open')}</span></div><div class="sub" style="margin:4px 0">${esc(r[3])} · ${esc(r[4])}</div><div style="font-size:14px;margin-bottom:8px">${esc(r[5])}</div>
-    <select id="ds${i}">${['Open','Under Review','Resolved','Declined'].map(s=>`<option ${r[6]===s?'selected':''}>${s}</option>`).join('')}</select>
-    <input id="dr${i}" value="${esc(r[7]||'')}" placeholder="Reply to nurse (optional)" style="margin-top:8px"><button class="btn sm" data-act="saveDispute" data-i="${i}">Save</button></div>`).join('');
-}
-
-/* ---------- actions ---------- */
-const ACT={
-  refresh(){const b=$('refreshBtn');b.classList.add('spin');S.cache={};loadMonth(true).finally(()=>b.classList.remove('spin'))},
-  prev(){stepMonth(-1)},next(){stepMonth(1)},
-  tab(el){S.tab=el.dataset.v;if(S.tab!=='disputes')S.dispRows=undefined;render();window.scrollTo({top:0})},
-  cv(el){S.calView=el.dataset.v;render()},
-  dept(el){S.dept=el.dataset.v;LS.set('cch_dept',S.dept);render()},
-  day(el){S.day=el.dataset.v;render()},
-  open(el){S.me=el.dataset.v;LS.set('cch_me',S.me);S.tab=S.admin?'roster':'duty';render();window.scrollTo({top:0})},
-  closeSheet(el,ev){if(ev.target.id==='ov')closeSheet()},
-  edit(el){openSheet(el.dataset.n,Number(el.dataset.i))},
-  async sendDispute(){
-    try{const r=await call('submitDispute',$('dNurse').value,$('dDate').value,$('dType').value,$('dText').value);S.msg={text:r.message||'Sent to the Nursing Superintendent.'};toast('Sent ✔')}
-    catch(e){S.msg={text:e.message,err:true}}
-    render();
-  },
-  async login(){
-    S.loginErr='';
-    try{
-      const r=await call('login',S.boot.adminLogin,$('pin').value);
-      if(r.user.role!=='ADMIN')throw new Error('This login is reserved for the NS.');
-      S.token=r.token;S.admin=true;S.tab='overview';S.dispRows=undefined;render();window.scrollTo({top:0});toast('Welcome, NS 👋');
-    }catch(e){S.loginErr=e.message;render()}
-  },
-  async logout(){try{await call('logout',S.token)}catch(e){}S.token=null;S.admin=false;S.tab='more';S.dispRows=undefined;render()},
-  async publish(){
-    if(!confirm('Publish the roster for '+S.data.month.label+'?'))return;
-    try{await call('publishRoster',S.token,S.monthKey);toast('Roster published ✔')}catch(e){toast(e.message)}
-  },
-  async history(){
-    const el=$('hist');el.textContent='Loading…';
-    try{const rows=await call('getAudit',S.token,60);el.className='';el.style.padding='0';el.innerHTML=rows.length?rows.map(r=>`<div class="hrow"><b>${esc(r[2])}</b> · ${esc(r[3])} ${esc(r[4])}<br>${r[5]||r[6]?`${esc(r[5]||'blank')} → <b>${esc(r[6]||'blank')}</b>`:''}<small>${esc(r[1])} · ${esc(r[0])}</small></div>`).join(''):'<div class="empty" style="padding:10px">No changes yet.</div>'}
-    catch(e){el.textContent=e.message}
-  },
-  async saveDispute(el){
-    const i=Number(el.dataset.i);
-    try{await call('updateDispute',S.token,S.dispRows.length-i+1,$('ds'+i).value,$('dr'+i).value);toast('Saved ✔');S.dispRows=undefined;render()}
-    catch(e){toast(e.message)}
-  }
-};
-document.addEventListener('click',ev=>{
-  const el=ev.target.closest('[data-act]');if(!el)return;
-  const f=ACT[el.dataset.act];if(f)f(el,ev);
-});
-document.addEventListener('change',ev=>{
-  const el=ev.target.closest('[data-change]');if(!el)return;
-  if(el.dataset.change==='month')setMonth(el.value);
-  if(el.dataset.change==='me'){S.me=el.value;LS.set('cch_me',S.me);render()}
-});
-
-/* ---------- NS edit sheet ---------- */
-function openSheet(name,di){
-  const n=S.data.nurses.find(x=>x.name===name);if(!n)return;
-  const d=n.duties[di];S.edit={name:name,di:di};
-  const codes=(S.boot.codes||[]).map(c=>c.code);
-  $('sheet').innerHTML=`<h3>${esc(name)}</h3><div class="sub">${esc(nice(d.iso,{weekday:'long',day:'numeric',month:'long'}))} · now <b>${esc(d.code||'not set')}</b></div>
-    <div class="pick">${codes.map(c=>{const i=info(c);return `<button class="${c===d.code?'cur':''}" style="${sty(c)}" data-pick="${esc(c)}">${i.e}<br>${esc(c)}<small>${esc(i.n)}</small></button>`}).join('')}<button style="background:#f1f5f9;color:#475569" data-pick="">🧹<br>Clear<small>Not set</small></button></div>`;
-  $('ov').classList.remove('hidden');
-}
-function closeSheet(){$('ov').classList.add('hidden');S.edit=null}
-$('sheet').addEventListener('click',async ev=>{
-  const b=ev.target.closest('[data-pick]');if(!b||!S.edit)return;
-  const code=b.dataset.pick,n=S.data.nurses.find(x=>x.name===S.edit.name),d=n.duties[S.edit.di];
-  b.disabled=true;
-  try{await call('saveDuty',S.token,n.name,d.iso,code);d.code=code;closeSheet();render();toast('Saved ✔ '+(code||'cleared'))}
-  catch(e){b.disabled=false;toast(e.message)}
-});
-
-init();
+async function publishNow(){if(!confirm('Publish the roster for '+S.data.month.label+'?'))return;try{await call('publishRoster',S.token,S.data.month.key);toast('Roster marked as published.')}catch(e){toast(e.message)}}
+async function saveDispute(i,row){try{await call('updateDispute',S.token,row,$('ds'+i).value,$('dr'+i).value);toast('Saved');renderAdmin()}catch(e){toast(e.message)}}
+/* ---------- start ---------- */
+load();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
