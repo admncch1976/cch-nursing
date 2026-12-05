@@ -99,7 +99,10 @@ table.g tr.me td.nm{color:var(--teal)}table.g td.c.ed{cursor:pointer}
 .tabbar button{flex:1;background:none;padding:6px 0;font-size:11px;font-weight:800;color:#8793a8;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:16px}.tabbar button span{font-size:23px;filter:grayscale(1);opacity:.6;transition:transform .2s}.tabbar button.on{color:var(--teal);background:#d9f7f1}.tabbar button.on span{filter:none;opacity:1;transform:scale(1.15)}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 16px;border-radius:16px;font-size:13px;z-index:80;max-width:90%;text-align:center}
 .notice{padding:12px;border-radius:14px;background:#e8f1ff;color:#1e4c93;font-size:13px;margin-top:10px}.notice.err{background:#ffe9ec;color:#a31d33}.notice.ok{background:#dcfce7;color:#166534}
-.legend{display:flex;flex-wrap:wrap;gap:6px}.legend .pill{font-size:11px;padding:6px 10px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lgi{border-radius:16px;padding:9px 10px;display:flex;gap:9px;align-items:center;box-shadow:0 3px 8px #1b243714}.lgi>i{font-style:normal;font-size:24px;line-height:1}.lgi b{display:block;font-size:12px;line-height:1.2}.lgi small{display:block;font-size:11px;font-weight:750;opacity:.9;margin-top:1px}
+.tm{display:inline-block;margin-top:7px;background:#ffffff59;border-radius:20px;padding:5px 12px;font-size:14px;font-weight:850}
+.nx .tm2{display:inline-block;margin-top:6px;background:#ffffff66;border-radius:14px;padding:3px 9px;font-size:11px;font-weight:850}
 .pick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#f6f8fc;border-radius:16px;padding:11px 12px;margin-bottom:6px;font-weight:700}.pick small{display:block;font-weight:500;color:var(--muted)}
 .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:850;color:#fff;flex:none;box-shadow:0 3px 8px #0003}
 .sk{height:70px;border-radius:18px;background:linear-gradient(90deg,#e9eef7,#f6f8fc,#e9eef7);background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:10px}@keyframes sk{to{background-position:-200% 0}}
@@ -231,14 +234,14 @@ function renderMe(){
   const today=n.duties.find(d=>d.iso===t),c=counts(n);
   const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   let hero;
-  if(today&&today.code){const i=info(today.code);hero=`<div class="hero ${kc(today.code)}"><div class="big">${i.i}</div><div><div class="t1">Today · ${fmt(t)}</div><div class="t2">${esc(i.n)}</div><div class="t3">${esc(i.t)}</div></div></div>`}
+  if(today&&today.code){const i=info(today.code);hero=`<div class="hero ${kc(today.code)}"><div class="big">${i.i}</div><div><div class="t1">Today · ${fmt(t)}</div><div class="t2">${esc(i.n)}</div><div class="tm">${isWork(today.code)?'🕐 ':''}${esc(i.t)}</div></div></div>`}
   else if(today){hero=`<div class="hero k-none"><div class="big">🗓️</div><div><div class="t1">Today · ${fmt(t)}</div><div class="t2">Not assigned yet</div></div></div>`}
   else{const kind=monthTag(),sub={archive:'Archived roster',base:'Planned schedule',live:'Showing this month'}[kind]||'Roster';
     hero=`<div class="hero" style="background:linear-gradient(135deg,#0f766e,#1d4ed8 70%,#7c3aed);color:#fff"><div class="big">${kind==='archive'?'🗂️':'🗓️'}</div><div><div class="t1">${esc(n.name.split(' ')[0])}</div><div class="t2">${esc(S.data.month.label)}</div><div class="t3">${sub} · ${c.work} duties</div></div></div>`}
   const ref=inMonth?t:(t>last?'':t),up=n.duties.filter(d=>d.iso>ref);
   const nw=up.find(d=>isWork(d.code)),no=up.find(d=>info(d.code).g==='off');
   const nx=(label,d)=>{if(!d)return `<div class="nx k-none"><span class="lb">${label}</span><div class="nr"><span class="ni">🔎</span><div><b>None left</b><small>this month</small></div></div></div>`;
-    const i=info(d.code);return `<div class="nx ${kc(d.code)}"><span class="lb">${label}</span><div class="nr"><span class="ni">${i.i}</span><div><b>${esc(i.n)}</b><small>${inMonth?rel(d.iso,t)+' · ':''}${fmt(d.iso)}</small></div></div></div>`};
+    const i=info(d.code);return `<div class="nx ${kc(d.code)}"><span class="lb">${label}</span><div class="nr"><span class="ni">${i.i}</span><div><b>${esc(i.n)}</b><small>${inMonth?rel(d.iso,t)+' · ':''}${fmt(d.iso)}</small><span class="tm2">${isWork(d.code)?'🕐 ':''}${esc(i.t)}</span></div></div></div>`};
   const lab=inMonth?['Next duty','Next day off']:['First duty','First day off'];
   const stats=`<div class="stats"><div class="stat k-M"><i>💼</i><b>${c.work}</b><span>Duties</span></div><div class="stat k-N"><i>🌙</i><b>${c.night}</b><span>Nights</span></div><div class="stat k-WO"><i>🌿</i><b>${c.off}</b><span>Days off</span></div><div class="stat k-CL"><i>🏖️</i><b>${c.leave}</b><span>Leave</span></div></div>`;
   $('v-me').innerHTML=`<div class="card hello"><div class="av" style="background:hsl(${hue(n.name)} 60% 45%)">${initials(n.name)}</div><div style="flex:1"><div class="muted">${greet} 👋</div><b>${esc(n.name)}</b><div class="muted">${esc(dept(n.area)[0])} ${esc(n.area)}</div></div><button class="btn s gr" onclick="changeMe()">Change</button></div>
@@ -270,7 +273,7 @@ function listHTML(n){
     h+=`<div class="row ${d.iso===t?'today':''} ${w?'':'dim'}" onclick="openDay('${d.iso}')"><div class="d"><b>${d.day}</b><span>${d.weekday.toUpperCase()}</span></div><div class="m"><b>${i.i} ${esc(i.n)}</b><div class="muted">${esc(i.t)}${d.iso===t?' · Today':''}</div></div><span class="pill ${kc(d.code)}">${esc(d.code||'–')}</span></div>`});
   return h;
 }
-const legendHTML=()=>'<div class="legend">'+Object.keys(INFO).filter(k=>k).map(k=>`<span class="pill ${kc(k)}">${INFO[k].i} ${k} · ${INFO[k].n}</span>`).join('')+'</div>';
+const legendHTML=()=>'<div class="legend">'+Object.keys(INFO).filter(k=>k).map(k=>`<div class="lgi ${kc(k)}"><i>${INFO[k].i}</i><div><b>${k} · ${INFO[k].n}</b><small>${isWork(k)?'🕐 ':''}${INFO[k].t}</small></div></div>`).join('')+'</div>';
 function renderPicker(){
   $('v-me').innerHTML=`<div class="card"><h2>👋 Who are you?</h2><div class="muted">Find your name once — this phone will remember it.</div><input id="q" placeholder="Search your name…" style="margin-top:12px" oninput="S.q=this.value;pickList()" value="${esc(S.q)}"><div id="pickList" style="margin-top:12px"></div></div>`;
   pickList();
@@ -317,7 +320,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 function openNurse(i){const n=S.data.nurses[i],c=counts(n);openSheet(`<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div class="av" style="background:hsl(${hue(n.name)} 60% 45%)">${initials(n.name)}</div><div><b>${esc(n.name)}</b><div class="muted">${esc(n.area)} · ${c.work} duties · ${c.night} nights · ${c.off} off</div></div></div>${calHTML(n,false)}`)}
 function openDay(iso){
   const n=S.me?me():null,mine=n?n.duties.find(d=>d.iso===iso):null;
-  const head=mine?`<div class="hero ${kc(mine.code)}" style="margin-bottom:12px"><div class="big">${info(mine.code).i}</div><div><div class="t1">${fmt(iso,{weekday:'long',day:'numeric',month:'long'})}</div><div class="t2">${esc(info(mine.code).n)}</div><div class="t3">${esc(info(mine.code).t)}</div></div></div>`:`<h2>${fmt(iso,{weekday:'long',day:'numeric',month:'long'})}</h2>`;
+  const head=mine?`<div class="hero ${kc(mine.code)}" style="margin-bottom:12px"><div class="big">${info(mine.code).i}</div><div><div class="t1">${fmt(iso,{weekday:'long',day:'numeric',month:'long'})}</div><div class="t2">${esc(info(mine.code).n)}</div><div class="tm">${isWork(mine.code)?'🕐 ':''}${esc(info(mine.code).t)}</div></div></div>`:`<h2>${fmt(iso,{weekday:'long',day:'numeric',month:'long'})}</h2>`;
   const list=n?S.data.nurses.filter(x=>x.area===n.area):S.data.nurses;
   openSheet(head+`<h2>${n?'Your department that day':'Everyone'}</h2>`+groupsHTML(list,iso,false));
 }
@@ -376,7 +379,7 @@ function pickCell(el){
   const name=el.dataset.n,iso=el.dataset.d,n=S.adm.team.nurses.find(x=>x.name===name),d=n&&n.duties.find(x=>x.iso===iso);if(!d)return;
   S.edit={name,iso};
   const codes=(S.boot&&S.boot.codes||Object.keys(INFO).filter(k=>k).map(c=>({code:c}))).map(c=>c.code);
-  openSheet(`<h2>${esc(name)}</h2><div class="muted" style="margin-bottom:12px">${fmt(iso,{weekday:'long',day:'numeric',month:'long'})} · now <b>${esc(d.code||'blank')}</b></div><div class="cp">${codes.map(c=>`<button class="${kc(c)} ${c===d.code?'cur':''}" data-c="${esc(c)}" onclick="applyCode(this.dataset.c)"><i>${info(c).i}</i>${esc(c)}<small>${esc(info(c).n)}</small></button>`).join('')}<button class="k-none" data-c="" onclick="applyCode('')"><i>🧹</i>Clear<small>blank</small></button></div>`);
+  openSheet(`<h2>${esc(name)}</h2><div class="muted" style="margin-bottom:12px">${fmt(iso,{weekday:'long',day:'numeric',month:'long'})} · now <b>${esc(d.code||'blank')}</b></div><div class="cp">${codes.map(c=>`<button class="${kc(c)} ${c===d.code?'cur':''}" data-c="${esc(c)}" onclick="applyCode(this.dataset.c)"><i>${info(c).i}</i>${esc(c)}<small>${esc(info(c).n)}</small>${isWork(c)?`<small>${esc(info(c).t)}</small>`:''}</button>`).join('')}<button class="k-none" data-c="" onclick="applyCode('')"><i>🧹</i>Clear<small>blank</small></button></div>`);
 }
 async function applyCode(code){
   if(!S.edit)return;const {name,iso}=S.edit;
