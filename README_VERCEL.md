@@ -87,3 +87,8 @@ Station-default changes now call the dedicated `loginAdminWithPin` backend actio
 ## v10 station default simplification
 
 Station defaults no longer require NS PIN authentication. On the desktop Department view, select a department, optionally enter a station display name, and click **Pin this department**. The selection is stored locally on that computer. Remove pin clears the local default. No Apps Script change is required for this UI-only change.
+
+
+## v11 station pin simplification
+
+Removed the optional station-name input. The selected department name itself is used as the station default label. No backend changes required.

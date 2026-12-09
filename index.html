@@ -422,8 +422,6 @@ function stationHTML(){
   return `<div class="station ${pinned?'on':''}">
     <div class="station-title"><span class="station-kicker">📌 NURSING STATION DEFAULT</span><strong>${esc(label||'Not configured')}</strong><small>${pinned?`Pinned on this computer. The roster will open ${esc(label||S.dept)} first next time.`:'Choose a department and pin it as the default for this computer.'}</small></div>
     <div class="station-config">
-      <label for="stationName">Station name (optional)</label>
-      <input id="stationName" class="station-name-input" type="text" maxlength="60" placeholder="e.g. ICU Nursing Station" value="${esc(label)}">
       <div class="sb"><button class="btn s" ${S.dept==='ALL'?'disabled':''} onclick="pinStation()">${pinned?'Update pinned station':'📌 Pin this department'}</button><button class="btn s gr" ${!cur?'disabled':''} onclick="pinStation(true)">Remove pin</button><button class="btn s gr" ${S.dept==='ALL'?'disabled':''} onclick="copyStationLink()">🔗 Copy station link</button></div>
       <div id="stationMsg" class="notice hidden"></div>
     </div>
@@ -433,12 +431,12 @@ function pinStation(remove){
   const msg=$('stationMsg');
   try{
     if(!remove&&S.dept==='ALL')throw new Error('Select a department first.');
-    const label=$('stationName')?$('stationName').value.trim():'';
+    const label=S.dept;
     if(remove){ls('cch_station',null);ls('cch_station_label',null);toast('Station default removed')}
     else{
       ls('cch_station',S.dept);
-      ls('cch_station_label',label||S.dept);
-      toast('📌 '+(label||S.dept)+' pinned as this computer’s default');
+      ls('cch_station_label',S.dept);
+      toast('📌 '+S.dept+' pinned as this computer’s default');
     }
     renderDept();
   }catch(e){
