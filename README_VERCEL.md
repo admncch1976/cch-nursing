@@ -68,3 +68,12 @@ CLI alternative: `npm i -g vercel && vercel login && vercel link && vercel env a
 ## Desktop phone QR panel (v5)
 
 Desktop layout includes a QR panel that links to https://cch-nursing.vercel.app/ so staff can scan it with a phone camera. The QR image is bundled locally as `roster-qr.png` and precached by the service worker. The panel is hidden in phone layout.
+
+
+## v7 refinements
+
+- Added TBD (To be Decided) as a grey duty option. The Apps Script backend `Code.gs` now accepts and labels TBD. Deploy the updated `Code.gs` as a new version of the Apps Script web app, then update the existing deployment if required; otherwise the UI option will be rejected by the old backend.
+- Christian encouragement quotes rotate every 30 seconds.
+- Department duty groups display in a side-by-side grid on larger screens.
+- Station defaults now require NS authentication and include a station-name field. The station label and selected department are stored locally on that desktop.
+- Desktop QR panel is also shown at the bottom of the page.
