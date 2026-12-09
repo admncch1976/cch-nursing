@@ -5,9 +5,37 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f3f6fb",
-  "theme_color": "#173b68",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#eef4fb",
+  "theme_color": "#0f766e",
+  "shortcuts": [
+    {
+      "name": "My Duty",
+      "short_name": "My Duty",
+      "url": "./index.html?tab=me",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Department",
+      "short_name": "Department",
+      "url": "./index.html?tab=dept",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "./icon-192.png",

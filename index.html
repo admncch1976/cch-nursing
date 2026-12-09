@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
+<meta name="description" content="Chinchpada Christian Hospital nursing duty roster">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CCH Roster">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./favicon.png">
@@ -114,31 +117,79 @@ label{display:block;font-size:12px;font-weight:800;color:#55627a;margin:12px 0 5
 .cp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cp button{border-radius:18px;padding:12px 4px;font-weight:900;font-size:13px;line-height:1.2;box-shadow:0 4px 10px #1b243716}.cp button i{display:block;font-style:normal;font-size:26px}.cp button small{display:block;font-size:10px;font-weight:700;opacity:.85}.cp button.cur{outline:4px solid #0f172a}
 .bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px;font-weight:800}.bar .t{width:62px}.bar .b{flex:1;height:18px;border-radius:10px;background:#eef2f8;overflow:hidden}.bar .b i{display:block;height:100%;border-radius:10px}.bar .n{width:36px;text-align:right}
 @media(min-width:700px){.cd{min-height:80px}.dbtn{min-width:54px}}
+
+.top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand acts" "month month";row-gap:12px;align-items:center}
+.top .brand{grid-area:brand;position:relative;z-index:1}.top .acts{grid-area:acts;display:flex;gap:8px;position:relative;z-index:1}
+.top .monthbar{grid-area:month;margin-top:0}.top .dtabs{display:none;grid-area:tabs}.ibtn.inst{background:#fff;color:#0f766e;font-size:16px}
+.topstrip{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+.clockcard{--c1:#0ea5e9;--c2:#14b8a6;border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:14px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 22px #1b24372e;position:relative;overflow:hidden;min-height:82px}
+.clockcard:after{content:"";position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:#ffffff26}
+.clockcard .ce{font-size:40px;line-height:1;position:relative;z-index:1}.clockcard .cm{position:relative;z-index:1}
+.clockcard .ct{font-size:28px;font-weight:900;line-height:1}.clockcard .cdate{font-size:13px;font-weight:700;opacity:.95;margin-top:5px}
+.clockcard .cg{margin-left:auto;text-align:right;font-size:12px;font-weight:800;position:relative;z-index:1;line-height:1.4}.clockcard .cg b{display:block;font-size:14px}
+.quotecard{position:relative;border-radius:22px;background:#fff;padding:12px 16px 26px;box-shadow:0 8px 22px #1b24371a;overflow:hidden;min-height:98px;display:flex;align-items:center}
+.quotecard:before{content:"“";position:absolute;right:14px;top:-14px;font-size:92px;color:#14b8a622;font-family:Georgia,serif;line-height:1}
+.qwrap{position:relative;width:100%;min-height:64px}.q{position:absolute;inset:0;display:flex;align-items:center;gap:14px;opacity:0;transform:translateX(16px);transition:opacity .5s,transform .5s;pointer-events:none}
+.q.on{opacity:1;transform:none;pointer-events:auto}.q .qe{font-size:36px;line-height:1;flex:none}.q .qt{font-size:14px;font-weight:700;line-height:1.4;color:#33415a}
+.qdots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;padding:0 14px}.qdots button{width:6px;height:6px;border-radius:50%;background:#d3dbe8;padding:0}.qdots button.on{background:#14b8a6;width:16px;border-radius:4px}
+.station{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:16px;padding:10px 12px;margin:2px 0 12px;background:#f1f5fb}.station.on{background:linear-gradient(135deg,#d3f9e0,#b4efd0)}
+.station>div:first-child{flex:1;min-width:220px;font-size:13px}.station b{display:block}.station small{display:block;font-weight:600;color:#55627a;margin-top:2px}.station .sb{display:flex;gap:8px;flex-wrap:wrap}
+.station .btn.s:disabled{opacity:.45;cursor:not-allowed}.opt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.opt button{padding:10px 14px;border-radius:14px;background:#e7edf7;font-weight:800;font-size:13px}.opt button.on{background:var(--teal);color:#fff}
+@media(max-width:400px){.clockcard .cg{display:none}}@media(prefers-reduced-motion:reduce){.hero .big,.cd.today{animation:none}.q{transition:none}}
+.dtabs button{padding:10px 16px;border-radius:14px;background:#ffffff26;color:#fff;font-weight:800;font-size:14px;white-space:nowrap}.dtabs button.on{background:#fff;color:var(--teal);box-shadow:0 4px 12px #0003}
+body.desk{padding-bottom:28px}body.desk .tabbar{display:none}
+body.desk .top{grid-template-columns:auto 1fr auto auto;grid-template-areas:"brand tabs month acts";column-gap:18px;padding:calc(12px + env(safe-area-inset-top)) 28px 14px;border-radius:0 0 22px 22px}
+body.desk .top .dtabs{display:flex;gap:8px;justify-content:center;position:relative;z-index:1}body.desk .monthbar{gap:8px}body.desk .mcol{min-width:145px}
+body.desk .wrap{max-width:1360px;margin:20px auto 0;padding:0 28px}body.desk .topstrip{grid-template-columns:minmax(330px,.8fr) 1.6fr;gap:14px;margin-bottom:16px}
+body.desk .clockcard{padding:16px 22px}body.desk .clockcard .ct{font-size:36px}body.desk .clockcard .ce{font-size:50px}
+body.desk .quotecard{padding:16px 24px 28px}body.desk .q .qt{font-size:17px}body.desk .q .qe{font-size:44px}
+body.desk .card{padding:20px}body.desk #v-dept{display:grid;grid-template-columns:minmax(420px,.9fr) minmax(550px,1.2fr);gap:16px;align-items:start}body.desk .cd{min-height:84px}body.desk .cd .i{font-size:25px}body.desk .cd .c{font-size:12px}
+body.desk .strip{flex-wrap:wrap;overflow:visible}body.desk .dbtn{min-width:52px}body.desk .tiles,body.desk .chips{flex-wrap:wrap;overflow:visible}
+body.desk table.g{border-spacing:3px;font-size:12px}body.desk table.g th{min-width:34px;font-size:10px}body.desk table.g th b{font-size:13px}
+body.desk table.g td.nm{min-width:180px;max-width:180px;font-size:13px}body.desk table.g td.c{height:36px;font-size:11px;border-radius:8px}
+body.desk .sheetbg{align-items:center}body.desk .sheet{border-radius:26px;max-width:780px}
+body.desk #v-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}body.desk .legend{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}body.desk #adm .wrap{max-width:1360px}
+
+
+
+/* Desktop-only phone access QR panel */
+.desktop-phone-qr{display:none}
+body.desk .desktop-phone-qr{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  max-width:1360px;margin:0 auto 18px;padding:14px 20px;
+  background:linear-gradient(110deg,#e7f8f5,#edf3ff);
+  border:1px solid #cce9e4;border-radius:20px;
+  box-shadow:0 5px 16px #1b243710;
+}
+body.desk .desktop-phone-qr__copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+body.desk .desktop-phone-qr__eyebrow{font-size:10px;font-weight:900;letter-spacing:.8px;color:#0f766e}
+body.desk .desktop-phone-qr__copy strong{font-size:17px;color:#1b2437}
+body.desk .desktop-phone-qr__copy>span:not(.desktop-phone-qr__eyebrow){font-size:13px;color:#55627a}
+body.desk .desktop-phone-qr__copy a{font-size:13px;font-weight:850;color:#1d4ed8;text-decoration:underline;overflow-wrap:anywhere}
+body.desk .desktop-phone-qr__image{display:block;flex:none;width:104px;height:104px;padding:6px;background:#fff;border-radius:12px;box-shadow:0 3px 10px #1b24371c}
+body.desk .desktop-phone-qr__image img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:1050px){body.desk .desktop-phone-qr{margin-left:28px;margin-right:28px}}
+
 </style>
 </head>
 <body>
 <div id="app">
-<header class="top">
-  <div class="toprow">
-    <div class="brand"><span class="logo">✚</span><span>CCH Nursing Roster<small>Chinchpada Christian Hospital</small></span></div>
-    <button class="ibtn" id="rf" onclick="reload()" title="Refresh" aria-label="Refresh">⟳</button>
-  </div>
-  <div class="monthbar">
-    <button class="ibtn" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button>
-    <div class="mcol"><button class="mlbl" id="monthLbl" onclick="openMonths()">…</button><br><span id="monthTag" class="mtag hidden"></span></div>
-    <button class="ibtn" onclick="shiftMonth(1)" aria-label="Next month">›</button>
-  </div>
-</header>
-<main class="wrap">
-  <section id="v-me"></section>
+<header class="top"><div class="brand"><span class="logo">✚</span><span>CCH Nursing Roster<small>Chinchpada Christian Hospital</small></span></div><nav class="dtabs" id="dtabs"></nav><div class="monthbar"><button class="ibtn" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button><div class="mcol"><button class="mlbl" id="monthLbl" onclick="openMonths()">…</button><br><span id="monthTag" class="mtag hidden"></span></div><button class="ibtn" onclick="shiftMonth(1)" aria-label="Next month">›</button></div><div class="acts"><button class="ibtn inst hidden" id="instBtn" onclick="installApp()" title="Install app" aria-label="Install app">📲</button><button class="ibtn" id="rf" onclick="reload()" title="Refresh" aria-label="Refresh">⟳</button></div></header><main class="wrap"><div id="offline" class="notice err hidden" style="margin:0 0 10px"></div><div class="topstrip"><div class="clockcard" id="clock"></div><div class="quotecard" id="quotes"></div></div>
+  <aside class="desktop-phone-qr" aria-label="Open CCH Nursing Roster on your phone">
+    <div class="desktop-phone-qr__copy">
+      <span class="desktop-phone-qr__eyebrow">📱 TAKE THE ROSTER WITH YOU</span>
+      <strong>View this roster on your phone</strong>
+      <span>Scan the QR code with your phone camera to open CCH Nursing Roster.</span>
+      <a href="https://cch-nursing.vercel.app/" target="_blank" rel="noopener">https://cch-nursing.vercel.app/</a>
+    </div>
+    <a class="desktop-phone-qr__image" href="https://cch-nursing.vercel.app/" target="_blank" rel="noopener" aria-label="Open CCH Nursing Roster">
+      <img src="./roster-qr.png" alt="QR code to open https://cch-nursing.vercel.app/">
+    </a>
+  </aside><section id="v-me"></section>
   <section id="v-dept" class="hidden"></section>
   <section id="v-more" class="hidden"></section>
 </main>
-<nav class="tabbar">
-  <button data-v="me" class="on" onclick="go('me')"><span>👤</span>My Duty</button>
-  <button data-v="dept" onclick="go('dept')"><span>🏥</span>Department</button>
-  <button data-v="more" onclick="go('more')"><span>⚙️</span>More</button>
-</nav>
+<nav class="tabbar" id="tabbar"></nav>
 </div>
 
 <section id="adm" class="hidden">
@@ -159,8 +210,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const INFO={
  M:{n:'Morning',t:'7 AM – 3 PM',i:'☀️',g:'morning'},E:{n:'Evening',t:'3 PM – 11 PM',i:'🌇',g:'evening'},N:{n:'Night',t:'11 PM – 7 AM',i:'🌙',g:'night'},
- GEN:{n:'General',t:'8 AM – 5 PM',i:'🏢',g:'general'},D12:{n:'Long day',t:'7 AM – 7 PM',i:'🌞',g:'morning'},N12:{n:'Long night',t:'7 PM – 7 AM',i:'🌌',g:'night'},
- PNO:{n:'Recovery off',t:'After night duty',i:'🛌',g:'off'},WO:{n:'Weekly off',t:'Rest day',i:'🌿',g:'off'},CO:{n:'Comp off',t:'Compensatory off',i:'🎁',g:'off'},
+ GEN:{n:'General',t:'8 AM – 5 PM',i:'🏢',g:'general'},D12:{n:'Long day',t:'7 AM – 7 PM',i:'🌞',g:'morning',hide:1},N12:{n:'Long night',t:'7 PM – 7 AM',i:'🌌',g:'night',hide:1},
+ PNO:{n:'Recovery off',t:'After night duty',i:'🛌',g:'off',hide:1},WO:{n:'Weekly off',t:'Rest day',i:'🌿',g:'off'},CO:{n:'Comp off',t:'Compensatory off',i:'🎁',g:'off'},
  CL:{n:'Casual leave',t:'On leave',i:'🏖️',g:'leave'},AL:{n:'Annual leave',t:'On leave',i:'✈️',g:'leave'},SL:{n:'Sick leave',t:'On leave',i:'🤒',g:'leave'},
  LOP:{n:'Loss of pay',t:'Leave without pay',i:'💸',g:'leave'},OL:{n:'Official leave',t:'CLST · Vellore · Lalitpur',i:'📋',g:'official'},
  '':{n:'Not assigned',t:'Not on roster yet',i:'•',g:'none'}};
@@ -172,7 +223,11 @@ const GROUPS=[['morning','☀️ Morning','7 AM – 3 PM','#fff3c4','#7a4b00'],[
 const HIDE_EMPTY=['none','other','leave','official','general'];
 const DEPT={surgical:['🩺','#0ea5e9'],medical:['💊','#10b981'],isolation:['😷','#f59e0b'],icu:['🫀','#ef4444'],ot:['🔬','#8b5cf6'],ward:['🛏️','#14b8a6'],prn:['🛏️','#14b8a6']};
 function dept(a){const k=String(a).toLowerCase();for(const x in DEPT)if(k.includes(x))return DEPT[x];return ['🏥','#0f766e']}
-const S={data:null,boot:null,months:[],me:ls('cch_me'),view:'me',mode:ls('cch_mode')||'cal',dutyOnly:false,dept:ls('cch_dept')||'',day:'',q:'',token:null,at:'ov',adm:null,loadedAt:0,edit:null};
+let LAYOUT=ls('cch_layout')||'auto';
+const mqDesk=window.matchMedia?window.matchMedia('(min-width: 900px)'):{matches:false};
+const isDesk=()=>LAYOUT==='desktop'||(LAYOUT==='auto'&&mqDesk.matches);
+const keepMe=()=>!isDesk();
+const S={data:null,boot:null,months:[],me:keepMe()?ls('cch_me'):'',view:isDesk()?'dept':'me',mode:ls('cch_mode')||'cal',dutyOnly:false,dept:'',deptSet:false,day:'',q:'',token:null,at:'ov',adm:null,loadedAt:0,edit:null,offline:0};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ''}}
 function todayISO(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function fmt(iso,o){return new Date(iso+'T00:00:00').toLocaleDateString('en-IN',o||{weekday:'short',day:'numeric',month:'short'})}
@@ -188,18 +243,23 @@ function call(fn,...args){
 }
 /* ---------- loading & months ---------- */
 async function load(key,quiet){
-  if(!quiet){$('v-me').innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk" style="height:260px"></div>'}
-  try{
-    const [d,b]=await Promise.all([call('getPublicRoster',key||''),S.boot?Promise.resolve(S.boot):call('getBootstrap').catch(()=>null)]);
-    S.data=d;S.boot=b;S.loadedAt=Date.now();
-    S.months=(d.months&&d.months.length?d.months:(b&&b.months)||S.months)||[];
-    if(!S.dept||(S.dept!=='ALL'&&!d.areas.includes(S.dept))){const m=d.nurses.find(n=>n.name===S.me);S.dept=m?m.area:'ALL'}
-    const t=todayISO();S.day=d.month.days.some(x=>x.iso===t)?t:d.month.days[0].iso;
-    renderAll();return true;
-  }catch(e){
-    if(key&&S.data){toast(e.message);return false}
-    $('v-me').innerHTML='<div class="card"><h2>Could not load the roster</h2><div class="notice err">'+esc(e.message)+'</div><button class="btn" onclick="load()">Try again</button></div>';return false}
+ if(!quiet){const h=$('v-'+(S.view||'me'));if(h)h.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk" style="height:260px"></div>'}
+ try{
+  const [d,b]=await Promise.all([call('getPublicRoster',key||''),S.boot?Promise.resolve(S.boot):call('getBootstrap').catch(()=>null)]);
+  S.data=d;S.boot=b||S.boot;S.loadedAt=Date.now();S.offline=0;S.months=(d.months&&d.months.length?d.months:(S.boot&&S.boot.months)||S.months)||[];
+  initDept(d);const t=todayISO();S.day=d.month.days.some(x=>x.iso===t)?t:d.month.days[0].iso;$('offline').classList.add('hidden');
+  if(d.month.kind==='live')saveCache(d,S.boot);renderAll();return true;
+ }catch(e){
+  if(key&&S.data){toast(e.message);return false}const c=readCache();
+  if(c){S.data=c.data;S.boot=S.boot||c.boot;S.months=c.data.months&&c.data.months.length?c.data.months:S.months;S.offline=c.t;initDept(c.data);const t=todayISO();S.day=c.data.month.days.some(x=>x.iso===t)?t:c.data.month.days[0].iso;showOffline();renderAll();return false}
+  const h=$('v-'+(S.view||'me'));if(h)h.innerHTML='<div class="card"><h2>Could not load the roster</h2><div class="notice err">'+esc(e.message)+'</div><button class="btn" onclick="load()">Try again</button></div>';return false;
+ }
 }
+function urlDept(areas){const q=(new URLSearchParams(location.search).get('dept')||'').toLowerCase();if(!q)return '';return areas.find(a=>a.toLowerCase()===q)||areas.find(a=>a.toLowerCase().includes(q))||''}
+function initDept(d){if(S.deptSet&&(S.dept==='ALL'||d.areas.includes(S.dept)))return;let pick='',fromUrl=urlDept(d.areas);if(fromUrl){pick=fromUrl;if(isDesk())ls('cch_station',fromUrl)}else if(isDesk())pick=ls('cch_station');else{const n=d.nurses.find(n=>n.name===S.me);pick=n?n.area:ls('cch_dept')}if(!pick||(pick!=='ALL'&&!d.areas.includes(pick)))pick='ALL';S.dept=pick;S.deptSet=true}
+function saveCache(d,b){try{localStorage.setItem('cch_cache',JSON.stringify({t:Date.now(),data:d,boot:b}))}catch(e){}}
+function readCache(){try{const c=JSON.parse(localStorage.getItem('cch_cache')||'null');return c&&c.data&&c.data.month&&c.data.nurses?c:null}catch(e){return null}}
+function showOffline(){const b=$('offline');b.textContent='📴 Offline — showing the last roster saved on this device ('+new Date(S.offline).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'). It will refresh when you are back online.';b.classList.remove('hidden')}
 function reload(){const b=$('rf');b.classList.add('spin');const k=S.data?S.data.month.key:'';(S.token?loadAdmin(k):load(k)).finally(()=>b.classList.remove('spin'))}
 function monthIdx(){return S.data?S.months.findIndex(m=>m.key===S.data.month.key):-1}
 function shiftMonth(d){
@@ -220,8 +280,12 @@ function monthTag(){const m=S.data&&S.months.find(x=>x.key===S.data.month.key);r
 function setTag(id){const k=monthTag(),el=$(id),L={live:'● CURRENT ROSTER',archive:'🗂 ARCHIVE',base:'📝 PLANNED'};if(!k||!L[k]){el.classList.add('hidden');return}el.textContent=L[k];el.className='mtag '+k}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.data&&Date.now()-S.loadedAt>120000&&!S.token)load(S.data.month.key,true)});
 /* ---------- navigation ---------- */
-function go(v){S.view=v;['me','dept','more'].forEach(x=>{$('v-'+x).classList.toggle('hidden',x!==v)});document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);renderAll()}
-function renderAll(){if(!S.data)return;$('monthLbl').textContent=S.data.month.label;$('admMonth').textContent=S.data.month.label;setTag('monthTag');setTag('admTag');if(S.view==='me')renderMe();else if(S.view==='dept')renderDept();else renderMore()}
+const TABS=()=>isDesk()?[['dept','🏥','Department'],['me','🔎','Find my Duty'],['more','⚙️','More']]:[['me','👤','My Duty'],['dept','🏥','Department'],['more','⚙️','More']];
+function renderTabs(){const t=TABS();$('tabbar').innerHTML=t.map(x=>`<button data-v="${x[0]}" class="${S.view===x[0]?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('');$('dtabs').innerHTML=t.map(x=>`<button class="${S.view===x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]} ${x[2]}</button>`).join('')}
+function applyLayout(){document.body.classList.toggle('desk',isDesk());renderTabs()}
+function setLayout(v){LAYOUT=v;ls('cch_layout',v==='auto'?null:v);S.view=isDesk()?'dept':'me';S.me=keepMe()?ls('cch_me'):'';S.deptSet=false;if(S.data)initDept(S.data);applyLayout();if(S.data)renderAll()}
+function go(v){S.view=v;['me','dept','more'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));window.scrollTo(0,0);renderAll()}
+function renderAll(){renderTabs();if(!S.data)return;$('monthLbl').textContent=S.data.month.label;$('admMonth').textContent=S.data.month.label;setTag('monthTag');setTag('admTag');if(S.view==='me')renderMe();else if(S.view==='dept')renderDept();else renderMore()}
 const me=()=>S.data.nurses.find(n=>n.name===S.me);
 const counts=n=>{const c={work:0,night:0,off:0,leave:0};n.duties.forEach(d=>{const g=info(d.code).g;if(WORKG.includes(g))c.work++;if(g==='night')c.night++;if(g==='off')c.off++;if(g==='leave'||g==='official')c.leave++});return c};
 const initials=s=>s.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
@@ -244,7 +308,7 @@ function renderMe(){
     const i=info(d.code);return `<div class="nx ${kc(d.code)}"><span class="lb">${label}</span><div class="nr"><span class="ni">${i.i}</span><div><b>${esc(i.n)}</b><small>${inMonth?rel(d.iso,t)+' · ':''}${fmt(d.iso)}</small><span class="tm2">${isWork(d.code)?'🕐 ':''}${esc(i.t)}</span></div></div></div>`};
   const lab=inMonth?['Next duty','Next day off']:['First duty','First day off'];
   const stats=`<div class="stats"><div class="stat k-M"><i>💼</i><b>${c.work}</b><span>Duties</span></div><div class="stat k-N"><i>🌙</i><b>${c.night}</b><span>Nights</span></div><div class="stat k-WO"><i>🌿</i><b>${c.off}</b><span>Days off</span></div><div class="stat k-CL"><i>🏖️</i><b>${c.leave}</b><span>Leave</span></div></div>`;
-  $('v-me').innerHTML=`<div class="card hello"><div class="av" style="background:hsl(${hue(n.name)} 60% 45%)">${initials(n.name)}</div><div style="flex:1"><div class="muted">${greet} 👋</div><b>${esc(n.name)}</b><div class="muted">${esc(dept(n.area)[0])} ${esc(n.area)}</div></div><button class="btn s gr" onclick="changeMe()">Change</button></div>
+  $('v-me').innerHTML=`<div class="card hello"><div class="av" style="background:hsl(${hue(n.name)} 60% 45%)">${initials(n.name)}</div><div style="flex:1"><div class="muted">${greet} 👋</div><b>${esc(n.name)}</b><div class="muted">${esc(dept(n.area)[0])} ${esc(n.area)}</div></div><button class="btn s gr" onclick="changeMe()">${isDesk()?"Search again":"Change"}</button></div>
   ${hero}<div class="next">${nx(lab[0],nw)}${nx(lab[1],no)}</div>${inMonth?teamStrip(n,t):''}${stats}
   <div class="seg"><button class="${S.mode==='cal'?'on':''}" onclick="setMode('cal')">📅 Calendar</button><button class="${S.mode==='list'?'on':''}" onclick="setMode('list')">☰ List</button></div>
   <div class="card">${S.mode==='cal'?calHTML(n,true):listHTML(n)}</div>
@@ -255,7 +319,7 @@ function teamStrip(n,iso){
   return `<button class="teamstrip" onclick="openDay('${iso}')"><span>👥 ${esc(n.area)} today</span>${E.filter(([k])=>g[k].length).map(([k,e])=>`<b>${e} ${g[k].length}</b>`).join('')}</button>`;
 }
 function setMode(m){S.mode=m;ls('cch_mode',m);renderMe()}
-function changeMe(){S.me='';ls('cch_me',null);renderMe()}
+function changeMe(){S.me='';S.q='';if(keepMe())ls('cch_me',null);renderMe()}
 function calHTML(n,clickable){
   const ds=n.duties,t=todayISO(),off=(new Date(ds[0].iso+'T00:00:00').getDay()+6)%7;
   let h='<div class="cal">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<div class="dow ${i===6?'s':''}">${d}</div>`).join('')+'<div></div>'.repeat(off);
@@ -273,9 +337,9 @@ function listHTML(n){
     h+=`<div class="row ${d.iso===t?'today':''} ${w?'':'dim'}" onclick="openDay('${d.iso}')"><div class="d"><b>${d.day}</b><span>${d.weekday.toUpperCase()}</span></div><div class="m"><b>${i.i} ${esc(i.n)}</b><div class="muted">${esc(i.t)}${d.iso===t?' · Today':''}</div></div><span class="pill ${kc(d.code)}">${esc(d.code||'–')}</span></div>`});
   return h;
 }
-const legendHTML=()=>'<div class="legend">'+Object.keys(INFO).filter(k=>k).map(k=>`<div class="lgi ${kc(k)}"><i>${INFO[k].i}</i><div><b>${k} · ${INFO[k].n}</b><small>${isWork(k)?'🕐 ':''}${INFO[k].t}</small></div></div>`).join('')+'</div>';
+const legendHTML=()=>'<div class="legend">'+Object.keys(INFO).filter(k=>k&&!INFO[k].hide).map(k=>`<div class="lgi ${kc(k)}"><i>${INFO[k].i}</i><div><b>${k} · ${INFO[k].n}</b><small>${isWork(k)?'🕐 ':''}${INFO[k].t}</small></div></div>`).join('')+'</div>';
 function renderPicker(){
-  $('v-me').innerHTML=`<div class="card"><h2>👋 Who are you?</h2><div class="muted">Find your name once — this phone will remember it.</div><input id="q" placeholder="Search your name…" style="margin-top:12px" oninput="S.q=this.value;pickList()" value="${esc(S.q)}"><div id="pickList" style="margin-top:12px"></div></div>`;
+  $('v-me').innerHTML=`<div class="card"><h2>${isDesk()?"🔎 Find my duty":"👋 Who are you?"}</h2><div class="muted">${isDesk()?"Search your name to see your roster. This shared computer will not remember your selection.":"Find your name once — this phone will remember it."}</div><input id="q" placeholder="Search your name…" style="margin-top:12px" oninput="S.q=this.value;pickList()" value="${esc(S.q)}"><div id="pickList" style="margin-top:12px"></div></div>`;
   pickList();
 }
 function pickList(){
@@ -284,7 +348,7 @@ function pickList(){
     h+=`<div class="week">${dept(a)[0]} ${esc(a)}</div>`+l.map(n=>`<button class="pick" onclick="chooseMe(${S.data.nurses.indexOf(n)})"><span class="av" style="background:hsl(${hue(n.name)} 60% 45%)">${initials(n.name)}</span><span>${esc(n.name)}<small>${esc(n.area)}</small></span></button>`).join('')});
   $('pickList').innerHTML=h||'<div class="muted">No match found.</div>';
 }
-function chooseMe(i){const n=S.data.nurses[i];S.me=n.name;S.dept=n.area;ls('cch_me',n.name);ls('cch_dept',n.area);renderMe()}
+function chooseMe(i){const n=S.data.nurses[i];S.me=n.name;if(keepMe()){S.dept=n.area;ls('cch_me',n.name);ls('cch_dept',n.area)}renderMe()}
 /* ---------- DEPARTMENT ---------- */
 const deptList=()=>S.data.nurses.filter(n=>S.dept==='ALL'||n.area===S.dept);
 function dayGroups(list,iso){const g={};GROUPS.forEach(x=>g[x[0]]=[]);list.forEach(n=>{const d=n.duties.find(x=>x.iso===iso),c=d?d.code:'';(g[info(c).g]||g.other).push({n,c})});return g}
@@ -300,13 +364,16 @@ function tilesHTML(list,iso){
 function renderDept(){
   const t=todayISO(),days=S.data.month.days,list=deptList();
   $('v-dept').innerHTML=`<div class="card"><div class="chips">${['ALL',...S.data.areas].map(a=>{const d=a==='ALL'?['🏥','#0f766e']:dept(a);return `<button class="chip" ${S.dept===a?`style="background:${d[1]};color:#fff;box-shadow:0 4px 12px ${d[1]}66"`:''} data-d="${esc(a)}" onclick="setDept(this.dataset.d)">${d[0]} ${a==='ALL'?'All departments':esc(a)}</button>`}).join('')}</div>
-  <h2>Who is on duty · ${fmt(S.day,{weekday:'long',day:'numeric',month:'long'})}</h2>
+  ${isDesk()?stationHTML():''}<h2>Who is on duty · ${fmt(S.day,{weekday:'long',day:'numeric',month:'long'})}</h2>
   <div class="strip">${days.map(d=>`<button class="dbtn ${d.iso===S.day?'on':''} ${d.iso===t?'t':''}" onclick="S.day='${d.iso}';renderDept()">${d.weekday.slice(0,3).toUpperCase()}<b>${d.day}</b></button>`).join('')}</div>
   ${tilesHTML(list,S.day)}${groupsHTML(list,S.day,true)}</div>
   <div class="card"><h2>Whole month · ${S.dept==='ALL'?'All departments':esc(S.dept)}</h2><div class="muted" style="margin-bottom:8px">Scroll sideways. Tap a name to open that nurse's roster.</div>${gridHTML(list,false)}<div style="margin-top:12px">${legendHTML()}</div></div>`;
   const el=document.querySelector('#v-dept .dbtn.on');if(el&&el.scrollIntoView)el.scrollIntoView({inline:'center',block:'nearest'});
 }
-function setDept(a){S.dept=a;ls('cch_dept',a);renderDept()}
+function setDept(a){S.dept=a;if(!isDesk())ls('cch_dept',a);renderDept()}
+function stationHTML(){const cur=ls('cch_station'),pin=!!cur&&cur===S.dept;const msg=pin?`<b>📌 ${esc(S.dept)} is this station's default</b><small>This computer opens ${esc(S.dept)} first each time.</small>`:cur?`<b>📌 Station default: ${esc(cur)}</b><small>${S.dept==='ALL'?'Choose a department above to change it.':'Make '+esc(S.dept)+' the default instead?'}</small>`:`<b>📌 Set this nursing station's default</b><small>Choose a department above, then save it as the default for this computer.</small>`;return `<div class="station ${pin?'on':''}"><div>${msg}</div><div class="sb"><button class="btn s" ${S.dept==='ALL'&&!pin?'disabled':''} onclick="pinStation()">${pin?'Remove default':'Make default'}</button><button class="btn s gr" ${S.dept==='ALL'?'disabled':''} onclick="copyStationLink()">🔗 Copy station link</button></div></div>`}
+function pinStation(){const cur=ls('cch_station');if(cur&&cur===S.dept){ls('cch_station',null);toast('Station default removed')}else if(S.dept!=='ALL'){ls('cch_station',S.dept);toast('📌 '+S.dept+' will open first on this computer')}renderDept()}
+function copyStationLink(){const u=location.origin+location.pathname+'?dept='+encodeURIComponent(S.dept);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>toast('Station link copied')).catch(()=>prompt('Copy this station link',u));else prompt('Copy this station link',u)}
 function gridHTML(list,admin){
   const t=todayISO(),days=S.data.month.days;
   let h='<div class="gridwrap"><table class="g"><tr><th></th>'+days.map(d=>`<th class="${d.iso===t?'t':''} ${d.weekday==='Sun'?'s':''}">${d.weekday[0]}<b>${d.day}</b></th>`).join('')+'</tr>';
@@ -334,7 +401,7 @@ function renderMore(){
   <button class="btn" onclick="sendDispute()">Send to NS</button><div id="dMsg" class="notice hidden"></div></div>
   <div class="card"><h2>🎨 Colour guide</h2>${legendHTML()}</div>
   <div class="card"><h2>🔐 Nursing Superintendent</h2><div class="muted">Roster editing and dispute review.</div><label>6-digit PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="PIN"><button class="btn gr" onclick="adminLogin()">NS login</button><div id="pMsg" class="notice err hidden"></div></div>
-  <div class="card"><h2>📲 Add to home screen</h2><div class="muted">Open this page in Chrome / Safari → menu → “Add to Home screen” to use it like an app.</div></div>`;
+  <div class="card"><h2>📲 Install as an app</h2>${installHTML()}</div><div class="card"><h2>🖥️ Screen layout</h2><div class="muted">Detected: <b>${isDesk()?'Desktop / wide screen':'Phone / small screen'}</b>. ${isDesk()?'Desktop opens Department first and can remember a station default.':'Phone opens My Duty and remembers the selected nurse.'}</div><div class="opt">${[['auto','✨ Auto'],['phone','📱 Phone'],['desktop','🖥️ Desktop']].map(([v,l])=>`<button class="${LAYOUT===v?'on':''}" onclick="setLayout('${v}')">${l}</button>`).join('')}</div></div>`;
 }
 function showMsg(id,m,err){const e=$(id);e.textContent=m;e.classList.remove('hidden');e.classList.toggle('err',!!err);e.classList.toggle('ok',!err)}
 async function sendDispute(){try{const r=await call('submitDispute',$('dN').value,$('dD').value,$('dT').value,$('dX').value);showMsg('dMsg',r.message||'Sent.');$('dX').value=''}catch(e){showMsg('dMsg',e.message,true)}}
@@ -378,7 +445,7 @@ async function renderAdmin(){
 function pickCell(el){
   const name=el.dataset.n,iso=el.dataset.d,n=S.adm.team.nurses.find(x=>x.name===name),d=n&&n.duties.find(x=>x.iso===iso);if(!d)return;
   S.edit={name,iso};
-  const codes=(S.boot&&S.boot.codes||Object.keys(INFO).filter(k=>k).map(c=>({code:c}))).map(c=>c.code);
+  const codes=(S.boot&&S.boot.codes||Object.keys(INFO).filter(k=>k).map(c=>({code:c}))).map(c=>c.code).filter(c=>!(INFO[c]&&INFO[c].hide));
   openSheet(`<h2>${esc(name)}</h2><div class="muted" style="margin-bottom:12px">${fmt(iso,{weekday:'long',day:'numeric',month:'long'})} · now <b>${esc(d.code||'blank')}</b></div><div class="cp">${codes.map(c=>`<button class="${kc(c)} ${c===d.code?'cur':''}" data-c="${esc(c)}" onclick="applyCode(this.dataset.c)"><i>${info(c).i}</i>${esc(c)}<small>${esc(info(c).n)}</small>${isWork(c)?`<small>${esc(info(c).t)}</small>`:''}</button>`).join('')}<button class="k-none" data-c="" onclick="applyCode('')"><i>🧹</i>Clear<small>blank</small></button></div>`);
 }
 async function applyCode(code){
@@ -390,9 +457,22 @@ async function applyCode(code){
 }
 async function publishNow(){if(!confirm('Publish the roster for '+S.data.month.label+'?'))return;try{await call('publishRoster',S.token,S.data.month.key);toast('Roster marked as published.')}catch(e){toast(e.message)}}
 async function saveDispute(i,row){try{await call('updateDispute',S.token,row,$('ds'+i).value,$('dr'+i).value);toast('Saved');renderAdmin()}catch(e){toast(e.message)}}
-/* ---------- start ---------- */
-load();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+/* Clock and date */
+const PARTS=[[5,'🌅','Early morning','#f97316','#ec4899'],[8,'☀️','Good morning','#0ea5e9','#14b8a6'],[12,'🌤️','Good afternoon','#d97706','#ea580c'],[16,'🌇','Good evening','#ea580c','#be185d'],[19,'🌆','Good evening','#6d28d9','#1e3a8a'],[22,'🌙','Good night','#1e1b4b','#4338ca']];
+function dayPart(h){let p=[0,'🌙','Late night','#1e1b4b','#4338ca'];PARTS.forEach(x=>{if(h>=x[0])p=x});return p}
+function tickClock(){const el=$('clock');if(!el)return;const n=new Date(),p=dayPart(n.getHours()),time=n.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase(),date=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});el.style.setProperty('--c1',p[3]);el.style.setProperty('--c2',p[4]);el.innerHTML=`<div class="ce">${p[1]}</div><div class="cm"><div class="ct">${time}</div><div class="cdate">${date}</div></div><div class="cg"><b>${p[2]}</b>Chinchpada Christian Hospital</div>`}
+const QUOTES=[['💙','Caring is the heart of nursing — thank you for yours.'],['🌟','Small acts of care make the biggest difference.'],['🤝','Hands that heal, hearts that listen — that is nursing.'],['🌅','A new shift is a new chance to make someone’s day better.'],['💪','Strong enough to care for others, wise enough to care for yourself.'],['🕊️','Compassion is the best medicine you carry.'],['🌙','Night-shift nurses: the quiet guardians of every sleeping ward.'],['😊','A smile at the right moment can lighten a heavy day.'],['❤️‍🩹','You may never know how many lives you touched today. They know.'],['🩺','Listen first. Healing often begins with being heard.'],['🌿','Rest well on your days off — you cannot pour from an empty cup.'],['🏥','One hospital, one team, one mission — Chinchpada Christian Hospital.'],['🙏','Serving with love is the best kind of work.'],['⭐','Patience, presence and precision — the nurse’s three gifts.'],['🌈','After every hard shift comes a quiet moment of pride.'],['🫶','Nurses do not just treat illness; they restore hope.'],['☀️','Good teams make hard days lighter. Thank you for being one.'],['🕯️','Even on the longest night, your light guides someone home.'],['🎯','Double-check, speak up, support each other — safe care is team care.'],['👣','Every step on the ward is a step toward someone’s recovery.']];
+let qi=Math.floor(Date.now()/86400000)%QUOTES.length,qTimer=null;
+function renderQuotes(){const el=$('quotes');if(!el)return;el.innerHTML=`<div class="qwrap">${QUOTES.map((q,i)=>`<div class="q ${i===qi?'on':''}"><span class="qe">${q[0]}</span><span class="qt">${esc(q[1])}</span></div>`).join('')}</div><div class="qdots">${QUOTES.map((q,i)=>`<button class="${i===qi?'on':''}" onclick="showQuote(${i},true)" aria-label="Quote ${i+1}"></button>`).join('')}</div>`}
+function showQuote(i,manual){qi=(i+QUOTES.length)%QUOTES.length;document.querySelectorAll('#quotes .q').forEach((e,k)=>e.classList.toggle('on',k===qi));document.querySelectorAll('#quotes .qdots button').forEach((e,k)=>e.classList.toggle('on',k===qi));if(manual)restartQuotes()}
+function restartQuotes(){clearInterval(qTimer);qTimer=setInterval(()=>showQuote(qi+1,false),7500)}
+function initQuotes(){renderQuotes();restartQuotes();const el=$('quotes');let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)showQuote(qi+(dx<0?1:-1),true)},{passive:true});el.addEventListener('mouseenter',()=>clearInterval(qTimer));el.addEventListener('mouseleave',restartQuotes)}
+let deferredInstall=null;const isStandalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installHTML(){if(isStandalone())return '<div class="notice ok">✅ CCH Roster is installed on this device.</div>';if(deferredInstall)return '<div class="muted">Install CCH Roster for one-tap access and a full-screen app experience.</div><button class="btn" onclick="installApp()">📲 Install app</button>';if(isIOS())return '<div class="muted">On iPhone / iPad: tap <b>Share</b> ⬆️ in Safari, then choose <b>Add to Home Screen</b>.</div>';return '<div class="muted">In Chrome / Edge, open the browser menu ⋮ and choose <b>Install CCH Roster</b> or <b>Add to Home screen</b>. On desktop, use the install icon near the address bar when available.</div>'}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(!isStandalone())$('instBtn').classList.remove('hidden');if(S.data&&S.view==='more')renderMore()});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;$('instBtn').classList.add('hidden');toast('✅ App installed');if(S.data&&S.view==='more')renderMore()});
+async function installApp(){if(!deferredInstall){go('more');return}deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$('instBtn').classList.add('hidden');if(S.view==='more'&&S.data)renderMore()}
+(function start(){const tab=new URLSearchParams(location.search).get('tab');if(['me','dept','more'].includes(tab))S.view=tab;applyLayout();tickClock();initQuotes();setInterval(tickClock,15000);if(mqDesk.addEventListener)mqDesk.addEventListener('change',()=>{if(LAYOUT==='auto'){S.view=isDesk()?'dept':'me';S.me=keepMe()?ls('cch_me'):'';S.deptSet=false;if(S.data)initDept(S.data);applyLayout();if(S.data)renderAll()}});window.addEventListener('online',()=>{if(S.offline)load('',true)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickClock()});load();if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
 </script>
 </body>
 </html>

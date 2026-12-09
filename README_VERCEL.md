@@ -1,4 +1,15 @@
-# CCH Nursing Roster — Vercel PWA + Google Apps Script backend (v2)
+# CCH Nursing Roster — Vercel PWA + Google Apps Script backend (v4)
+
+## Interface (v4) – responsive phone and desktop experience
+- Preserves the existing colourful CCH roster interface and roster/admin workflows.
+- **Installable PWA:** standalone app manifest, home-screen icons, install prompt where supported, and a service worker that caches the app shell.
+- **Phone:** defaults to **My Duty**, remembers the selected nurse on that device, and restores the selection on the next visit.
+- **Desktop:** uses a wider layout, defaults to **Department**, and labels the personal search tab **Find my Duty**. Nurse selections are not persisted on shared desktop computers.
+- **Nursing-station default:** on desktop, select a department and choose **Make default**. That department opens first on that computer. A shareable station URL can also be copied.
+- **Clock and date:** live local time/date header with time-of-day emoji and colour.
+- **Nursing quotes:** rotating, swipeable encouragement carousel with emoji.
+- **Unused duty codes:** D12, N12 and PNO are hidden from the legend and new duty-code picker to reduce clutter. Existing historical entries remain readable.
+- **Offline support:** app shell and most recently loaded live-month roster are cached locally. API/admin calls remain online-only; roster data is not placed in the service-worker cache.
 
 ## Interface (v3) – your favourite design, more colourful
 - Same layout as the Netlify version you liked: gradient header, emoji calendar, big *Today* card, **Next duty** and **Next day off** cards, 👤 My Duty · 🏥 Department · ⚙️ More tabs.
@@ -52,3 +63,8 @@ CLI alternative: `npm i -g vercel && vercel login && vercel link && vercel env a
 - 24–30 Nov 2026 has no source data and shows as unassigned.
 - Month list is built from the Roster Archive sheet (column A = month, C = nurse, G–AK = days 1–31). Keep that layout.
 - Security model is unchanged: the roster is viewable by anyone with the link; NS functions need the PIN.
+
+
+## Desktop phone QR panel (v5)
+
+Desktop layout includes a QR panel that links to https://cch-nursing.vercel.app/ so staff can scan it with a phone camera. The QR image is bundled locally as `roster-qr.png` and precached by the service worker. The panel is hidden in phone layout.
