@@ -53,6 +53,7 @@ h2{font-size:16px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
 .hero>div{position:relative;z-index:1}
 .hero .t1{font-size:12px;font-weight:800;opacity:.82;text-transform:uppercase;letter-spacing:.7px}.hero .t2{font-size:28px;font-weight:900;line-height:1.1;margin:2px 0}.hero .t3{font-size:14px;font-weight:700;opacity:.88}
 .hello{display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(135deg,#fff,#f4f0ff)}
+.hello>div:nth-child(2)>b{display:block;font-size:21px;line-height:1.2;margin:2px 0 3px;letter-spacing:.1px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
 .nx{border-radius:20px;padding:12px;box-shadow:0 6px 16px #1b24371c;position:relative;overflow:hidden}
 .nx .lb{display:block;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;opacity:.78}
@@ -331,7 +332,8 @@ function renderTabs(){const t=TABS();$('tabbar').innerHTML=t.map(x=>`<button dat
 function applyLayout(){document.body.classList.toggle('desk',isDesk());renderTabs()}
 function setLayout(v){LAYOUT=v;ls('cch_layout',v==='auto'?null:v);S.view=isDesk()?'dept':'me';S.me=keepMe()?ls('cch_me'):'';S.deptSet=false;if(S.data)initDept(S.data);applyLayout();if(S.data)renderAll()}
 function go(v){S.view=v;['me','dept','more'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));window.scrollTo(0,0);renderAll()}
-function renderAll(){renderTabs();if(!S.data)return;$('monthLbl').textContent=S.data.month.label;$('admMonth').textContent=S.data.month.label;setTag('monthTag');setTag('admTag');if(S.view==='me')renderMe();else if(S.view==='dept')renderDept();else renderMore()}
+function renderAll(){
+  positionQuotes();renderTabs();if(!S.data)return;$('monthLbl').textContent=S.data.month.label;$('admMonth').textContent=S.data.month.label;setTag('monthTag');setTag('admTag');if(S.view==='me')renderMe();else if(S.view==='dept')renderDept();else renderMore()}
 const me=()=>S.data.nurses.find(n=>n.name===S.me);
 const counts=n=>{const c={work:0,night:0,off:0,leave:0};n.duties.forEach(d=>{const g=info(d.code).g;if(WORKG.includes(g))c.work++;if(g==='night')c.night++;if(g==='off')c.off++;if(g==='leave'||g==='official')c.leave++});return c};
 const initials=s=>s.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
@@ -358,7 +360,9 @@ function renderMe(){
   ${hero}<div class="next">${nx(lab[0],nw)}${nx(lab[1],no)}</div>${inMonth?teamStrip(n,t):''}${stats}
   <div class="seg"><button class="${S.mode==='cal'?'on':''}" onclick="setMode('cal')">📅 Calendar</button><button class="${S.mode==='list'?'on':''}" onclick="setMode('list')">☰ List</button></div>
   <div class="card">${S.mode==='cal'?calHTML(n,true):listHTML(n)}</div>
+  <div id="mobileQuoteMount"></div>
   <div class="card"><h2>What the colours mean</h2>${legendHTML()}</div>`;
+  positionQuotes();
 }
 function teamStrip(n,iso){
   const g=dayGroups(S.data.nurses.filter(x=>x.area===n.area),iso),E=[['morning','☀️'],['evening','🌇'],['night','🌙'],['general','🏢'],['off','🌿'],['leave','🏖️'],['official','📋']];
@@ -384,6 +388,12 @@ function listHTML(n){
   return h;
 }
 const legendHTML=()=>'<div class="legend">'+Object.keys(INFO).filter(k=>k&&!INFO[k].hide).map(k=>`<div class="lgi ${kc(k)}"><i>${INFO[k].i}</i><div><b>${k} · ${INFO[k].n}</b><small>${isWork(k)?'🕐 ':''}${INFO[k].t}</small></div></div>`).join('')+'</div>';
+function positionQuotes(){
+  const q=$('quotes'),mount=$('mobileQuoteMount'),top=document.querySelector('.topstrip');
+  if(!q||!top)return;
+  if(!isDesk()&&S.view==='me'&&mount&&S.me){mount.appendChild(q);q.style.margin='0 0 12px';}
+  else{top.appendChild(q);q.style.margin='0';}
+}
 function renderPicker(){
   $('v-me').innerHTML=`<div class="card"><h2>${isDesk()?"🔎 Find my duty":"👋 Who are you?"}</h2><div class="muted">${isDesk()?"Search your name to see your roster. This shared computer will not remember your selection.":"Find your name once — this phone will remember it."}</div><input id="q" placeholder="Search your name…" style="margin-top:12px" oninput="S.q=this.value;pickList()" value="${esc(S.q)}"><div id="pickList" style="margin-top:12px"></div></div>`;
   pickList();
