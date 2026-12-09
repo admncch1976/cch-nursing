@@ -185,6 +185,35 @@ function updateDispute(token, sheetRow, status, response) {
   return {ok:true};
 }
 
+
+/**
+ * NS-only PIN authentication for protected station-default settings.
+ * Finds an active ADMIN account by role and validates its salted PIN hash.
+ */
+function loginAdminWithPin(pin) {
+  pin = String(pin || '').trim();
+  if (!/^\d{6}$/.test(pin)) throw new Error('Enter the correct 6-digit NS PIN.');
+  const sheet = SpreadsheetApp.getActive().getSheetByName(CFG.ACCESS_SHEET);
+  if (!sheet || sheet.getLastRow() < 2) throw new Error('App access is not configured. Ask the administrator.');
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 6).getValues();
+  const matches = [];
+  rows.forEach((r, i) => {
+    const role = String(r[1] || '').trim().toUpperCase();
+    if (role === 'ADMIN' && r[4] === true && r[2] && r[3] &&
+        hashPin_(pin, r[2]) === String(r[3])) {
+      matches.push({row: i + 2, values: r});
+    }
+  });
+  if (!matches.length) throw new Error('Incorrect NS PIN, or NS access is inactive. Please try again.');
+  if (matches.length > 1) throw new Error('More than one active NS account matches this PIN. Please contact the administrator.');
+  const found = matches[0];
+  const [name, role, salt, hash, active, nurseMasterRow] = found.values;
+  const token = Utilities.getUuid() + Utilities.getUuid();
+  const session = {name: name, role: role, nurseMasterRow: nurseMasterRow || null, accessRow: found.row};
+  CacheService.getScriptCache().put('sess_' + token, JSON.stringify(session), CFG.SESSION_SECONDS);
+  return {token: token, user: {name: name, role: role}, expiresIn: CFG.SESSION_SECONDS};
+}
+
 function login(loginName, pin) {
   loginName = String(loginName || '').trim();
   pin = String(pin || '').trim();
@@ -373,6 +402,7 @@ function doPost(e) {
       getPublicRoster: () => getPublicRoster(args[0]),
       submitDispute: () => submitDispute(args[0], args[1], args[2], args[3]),
       login: () => login(args[0], args[1]),
+      loginAdminWithPin: () => loginAdminWithPin(args[0]),
       logout: () => logout(args[0]),
       getMyRoster: () => getMyRoster(args[0], args[1]),
       getTeamRoster: () => getTeamRoster(args[0], args[1], args[2]),

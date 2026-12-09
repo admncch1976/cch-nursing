@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cch-nursing-roster-shell-v7';
+const CACHE_NAME = 'cch-nursing-roster-shell-v10';
 const APP_SHELL = [
   './',
   './index.html',

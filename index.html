@@ -418,39 +418,33 @@ function renderDept(){
 }
 function setDept(a){S.dept=a;if(!isDesk())ls('cch_dept',a);renderDept()}
 function stationHTML(){
-  const cur=ls('cch_station'),pin=!!cur&&cur===S.dept,label=ls('cch_station_label')||cur||S.dept||'';
-  return `<div class="station ${pin?'on':''}">
-    <div class="station-title"><span class="station-kicker">📌 NURSING STATION DEFAULT</span><strong>${esc(label||'Not configured')}</strong><small>${pin?`This computer opens ${esc(label||S.dept)} (${esc(S.dept)}) first.`:'Select a department above and enter a station name to configure this computer.'}</small></div>
+  const cur=ls('cch_station'),pinned=!!cur&&cur===S.dept,label=ls('cch_station_label')||cur||S.dept||'';
+  return `<div class="station ${pinned?'on':''}">
+    <div class="station-title"><span class="station-kicker">📌 NURSING STATION DEFAULT</span><strong>${esc(label||'Not configured')}</strong><small>${pinned?`Pinned on this computer. The roster will open ${esc(label||S.dept)} first next time.`:'Choose a department and pin it as the default for this computer.'}</small></div>
     <div class="station-config">
-      <label for="stationName">Default station name</label>
+      <label for="stationName">Station name (optional)</label>
       <input id="stationName" class="station-name-input" type="text" maxlength="60" placeholder="e.g. ICU Nursing Station" value="${esc(label)}">
-      <label for="stationPin">NS 6-digit PIN required to save changes</label>
-      <input id="stationPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter NS PIN">
-      <div class="sb"><button class="btn s" ${S.dept==='ALL'?'disabled':''} onclick="pinStation()">${pin?'Update station default':'Make default'}</button><button class="btn s gr" ${!cur?'disabled':''} onclick="pinStation(true)">Remove default</button><button class="btn s gr" ${S.dept==='ALL'?'disabled':''} onclick="copyStationLink()">🔗 Copy station link</button></div>
+      <div class="sb"><button class="btn s" ${S.dept==='ALL'?'disabled':''} onclick="pinStation()">${pinned?'Update pinned station':'📌 Pin this department'}</button><button class="btn s gr" ${!cur?'disabled':''} onclick="pinStation(true)">Remove pin</button><button class="btn s gr" ${S.dept==='ALL'?'disabled':''} onclick="copyStationLink()">🔗 Copy station link</button></div>
       <div id="stationMsg" class="notice hidden"></div>
     </div>
   </div>`;
 }
-async function stationAdminAuth(){
-  const pin=$('stationPin')&&$('stationPin').value.trim();
-  if(!/^\d{6}$/.test(pin||''))throw new Error('Enter the NS 6-digit PIN to change the station default.');
-  const r=await call('login',S.boot?S.boot.adminLogin:'Nursing Superintendent (NS)',pin);
-  if(!r.user||r.user.role!=='ADMIN'){if(r.token)try{await call('logout',r.token)}catch(e){}throw new Error('Only the Nursing Superintendent can set a station default.')}
-  return r.token;
-}
-async function pinStation(remove){
+function pinStation(remove){
   const msg=$('stationMsg');
   try{
     if(!remove&&S.dept==='ALL')throw new Error('Select a department first.');
     const label=$('stationName')?$('stationName').value.trim():'';
-    if(!remove&&!label)throw new Error('Enter a name for this nursing station.');
-    const token=await stationAdminAuth();
-    try{
-      if(remove){ls('cch_station',null);ls('cch_station_label',null);toast('Station default removed')}
-      else{ls('cch_station',S.dept);ls('cch_station_label',label);toast('📌 '+label+' set to '+S.dept)}
-    }finally{try{await call('logout',token)}catch(e){}}
+    if(remove){ls('cch_station',null);ls('cch_station_label',null);toast('Station default removed')}
+    else{
+      ls('cch_station',S.dept);
+      ls('cch_station_label',label||S.dept);
+      toast('📌 '+(label||S.dept)+' pinned as this computer’s default');
+    }
     renderDept();
-  }catch(e){if(msg){msg.textContent=e.message;msg.classList.remove('hidden');msg.classList.add('err')}else toast(e.message)}
+  }catch(e){
+    if(msg){msg.textContent=e.message;msg.classList.remove('hidden');msg.classList.add('err')}
+    else toast(e.message);
+  }
 }
 function copyStationLink(){
   const u=location.origin+location.pathname+'?dept='+encodeURIComponent(S.dept);

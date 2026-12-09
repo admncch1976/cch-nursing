@@ -77,3 +77,13 @@ Desktop layout includes a QR panel that links to https://cch-nursing.vercel.app/
 - Department duty groups display in a side-by-side grid on larger screens.
 - Station defaults now require NS authentication and include a station-name field. The station label and selected department are stored locally on that desktop.
 - Desktop QR panel is also shown at the bottom of the page.
+
+
+## v9 NS PIN validation fix
+
+Station-default changes now call the dedicated `loginAdminWithPin` backend action. It validates the supplied 6-digit PIN against active accounts with the ADMIN role in the App Access sheet, rather than relying on an exact login-name string from bootstrap. It rejects inactive accounts, incorrect PINs, and ambiguous duplicate ADMIN PIN matches. Update and redeploy both the Vercel package and the Google Apps Script web app (`Code.gs`) for this fix to take effect.
+
+
+## v10 station default simplification
+
+Station defaults no longer require NS PIN authentication. On the desktop Department view, select a department, optionally enter a station display name, and click **Pin this department**. The selection is stored locally on that computer. Remove pin clears the local default. No Apps Script change is required for this UI-only change.
